@@ -7,6 +7,7 @@ import About from "./pages/About";
 import Services from "./components/Services/Services.js"
 import Contact from "./pages/Contact.js";
 import Projects from "./pages/Project.js";
+import WhatsAppButton from "./components/common/whatsappButton.js";
 
 const App = () => {
   return (
@@ -32,6 +33,8 @@ const App = () => {
       <footer>
         <Footer />
       </footer>
+
+      <WhatsAppButton />
     </>
   );
 };

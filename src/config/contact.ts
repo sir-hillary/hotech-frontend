@@ -13,12 +13,22 @@ import type {
   SocialLink,
 } from "../types/portfolio";
 
+export const contactConfig = {
+  whatsapp: {
+    number: "254726436088",
+    defaultMessage:
+      "Hi Hotech, I'd like to discuss a project.",
+  },
+
+  email: "h.o.omondi15@gmail.com",
+} as const;
+
 export const contactInfo: ContactItem[] = [
   {
     icon: FaEnvelope,
     label: "Email",
-    text: "h.o.omondi15@gmail.com",
-    href: "mailto:h.o.omondi15@gmail.com",
+    text: contactConfig.email,
+    href: `mailto:${contactConfig.email}`,
   },
   {
     icon: FaPhone,
@@ -30,7 +40,7 @@ export const contactInfo: ContactItem[] = [
     icon: FaWhatsapp,
     label: "WhatsApp",
     text: "Chat on WhatsApp",
-    href: "https://wa.me/254726436088",
+    href: `https://wa.me/${contactConfig.whatsapp.number}`,
   },
   {
     icon: FaMapMarkerAlt,
@@ -59,7 +69,7 @@ export const socialLinks: SocialLink[] = [
   {
     icon: FaWhatsapp,
     label: "WhatsApp",
-    href: "https://wa.me/254726436088",
+    href: `https://wa.me/${contactConfig.whatsapp.number}`,
   },
 ];
 
