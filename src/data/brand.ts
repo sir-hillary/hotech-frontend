@@ -7,7 +7,7 @@ export const brand = {
     "Technology should make work simpler, not more complicated.",
 
   positioning:
-    "Hotech builds practical digital systems that replace manual and repetitive workflows with simpler, more reliable ways of working.",
+    "Hotech builds practical web systems that replace manual and repetitive workflows with simple, reliable digital solutions for businesses.",
 
   mission:
     "To help businesses turn inefficient processes and ideas into useful digital systems that create measurable value.",

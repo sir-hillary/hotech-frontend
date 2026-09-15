@@ -12,6 +12,7 @@ import {
 import { Link } from "react-router-dom";
 
 import { projects } from "../data/projects";
+import WhatsAppCTA from "../components/common/whatsappCTA";
 
 const Projects = () => {
   const featuredProjects = projects.filter((project) => project.featured);
@@ -151,11 +152,7 @@ const Projects = () => {
 
             <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-6">
               {otherProjects.map((project, index) => (
-                <ProjectCard
-                  key={project.id}
-                  project={project}
-                  index={index}
-                />
+                <ProjectCard key={project.id} project={project} index={index} />
               ))}
             </div>
           </div>
@@ -240,9 +237,7 @@ const Projects = () => {
                   <item.icon className="w-5 h-5 text-hotech-accent" />
                 </div>
 
-                <h3 className="mt-5 text-lg font-semibold">
-                  {item.title}
-                </h3>
+                <h3 className="mt-5 text-lg font-semibold">{item.title}</h3>
 
                 <p className="mt-3 text-sm text-hotech-text-muted leading-relaxed">
                   {item.description}
@@ -283,50 +278,53 @@ const Projects = () => {
               </h2>
 
               <p className="max-w-2xl mx-auto mt-4 text-hotech-text-muted leading-relaxed">
-                If one of these projects is close to what you need, or you
-                have a completely different problem to solve, let's talk about
-                it.
+                If one of these projects is close to what you need, or you have
+                a completely different problem to solve, let's talk about it.
               </p>
 
-              <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mt-8">
-                <Link
-                  to="/contact"
-                  className="
-                    inline-flex items-center gap-2
-                    px-6 py-3
-                    rounded-xl
-                    bg-hotech-accent
-                    text-white
-                    font-semibold
-                    hover:opacity-90
-                    hover:shadow-lg
-                    hover:shadow-hotech-accent/20
-                    transition-all
-                  "
-                >
-                  Start a Conversation
-                  <ArrowUpRight className="w-4 h-4" />
-                </Link>
+             <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mt-8">
+  <Link
+    to="/contact"
+    className="
+      inline-flex items-center gap-2
+      px-6 py-3
+      rounded-xl
+      bg-hotech-accent
+      text-white
+      font-semibold
+      hover:opacity-90
+      hover:shadow-lg
+      hover:shadow-hotech-accent/20
+      transition-all
+    "
+  >
+    Start a Conversation
+    <ArrowUpRight className="w-4 h-4" />
+  </Link>
 
-                <Link
-                  to="/services"
-                  className="
-                    inline-flex items-center gap-2
-                    px-6 py-3
-                    rounded-xl
-                    border border-hotech-border
-                    bg-hotech-surface
-                    text-hotech-text
-                    font-medium
-                    hover:border-hotech-accent/40
-                    hover:text-hotech-accent
-                    transition-all
-                  "
-                >
-                  Explore Services
-                  <ArrowUpRight className="w-4 h-4" />
-                </Link>
-              </div>
+  <WhatsAppCTA>
+    Chat on WhatsApp
+  </WhatsAppCTA>
+
+  <Link
+    to="/services"
+    className="
+      inline-flex items-center gap-2
+      px-6 py-3
+      rounded-xl
+      border border-hotech-border
+      bg-hotech-surface
+      text-hotech-text
+      font-medium
+      hover:border-hotech-accent/40
+      hover:text-hotech-accent
+      transition-all
+    "
+  >
+    Explore Services
+    <ArrowUpRight className="w-4 h-4" />
+  </Link>
+</div>
             </div>
           </div>
         </div>
@@ -404,9 +402,7 @@ const FeaturedProjectCard = ({
       <div className="p-6 lg:p-7">
         <div className="flex items-start justify-between gap-4">
           <div>
-            <h3 className="text-xl lg:text-2xl font-bold">
-              {project.title}
-            </h3>
+            <h3 className="text-xl lg:text-2xl font-bold">{project.title}</h3>
 
             <p className="mt-3 text-sm text-hotech-text-muted leading-relaxed">
               {project.description}
@@ -417,8 +413,11 @@ const FeaturedProjectCard = ({
         <TechStack technologies={project.techStack} />
 
         <ProjectActions
+          project={project}
           {...(project.demoUrl && { demoUrl: project.demoUrl })}
-          {...(project.repositoryUrl && { repositoryUrl: project.repositoryUrl })}
+          {...(project.repositoryUrl && {
+            repositoryUrl: project.repositoryUrl,
+          })}
         />
       </div>
     </motion.article>
@@ -497,8 +496,11 @@ const ProjectCard = ({
         <TechStack technologies={project.techStack} />
 
         <ProjectActions
+          project={project}
           {...(project.demoUrl && { demoUrl: project.demoUrl })}
-          {...(project.repositoryUrl && { repositoryUrl: project.repositoryUrl })}
+          {...(project.repositoryUrl && {
+            repositoryUrl: project.repositoryUrl,
+          })}
         />
       </div>
     </motion.article>
@@ -576,57 +578,69 @@ const TechStack = ({ technologies }: { technologies: string[] }) => {
 ============================================================= */
 
 const ProjectActions = ({
+  project,
   demoUrl,
   repositoryUrl,
 }: {
+  project: (typeof projects)[number];
   demoUrl?: string;
   repositoryUrl?: string;
 }) => {
   return (
-    <div className="flex items-center gap-3 mt-6 pt-5 border-t border-hotech-border">
-      {demoUrl && (
-        <a
-          href={demoUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="
-            inline-flex items-center gap-2
-            px-4 py-2.5
-            rounded-xl
-            bg-hotech-accent
-            text-white
-            text-sm font-semibold
-            hover:opacity-90
-            transition-all
-          "
-        >
-          <ExternalLink className="w-4 h-4" />
-          Live Demo
-        </a>
-      )}
+    <div className="mt-6 pt-5 border-t border-hotech-border">
+      <div className="flex flex-wrap items-center gap-3">
+        {demoUrl && (
+          <a
+            href={demoUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="
+              inline-flex items-center gap-2
+              px-4 py-2.5
+              rounded-xl
+              bg-hotech-accent
+              text-white
+              text-sm font-semibold
+              hover:opacity-90
+              hover:shadow-lg
+              hover:shadow-hotech-accent/20
+              transition-all
+            "
+          >
+            <ExternalLink className="w-4 h-4" />
+            Live Demo
+          </a>
+        )}
 
-      {repositoryUrl && (
-        <a
-          href={repositoryUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="
-            inline-flex items-center gap-2
-            px-4 py-2.5
-            rounded-xl
-            border border-hotech-border
-            bg-hotech-surface
-            text-hotech-text
-            text-sm font-medium
-            hover:border-hotech-accent/40
-            hover:text-hotech-accent
-            transition-all
-          "
+        {repositoryUrl && (
+          <a
+            href={repositoryUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="
+              inline-flex items-center gap-2
+              px-4 py-2.5
+              rounded-xl
+              border border-hotech-border
+              bg-hotech-surface
+              text-hotech-text
+              text-sm font-medium
+              hover:border-hotech-accent/40
+              hover:text-hotech-accent
+              transition-all
+            "
+          >
+            <Github className="w-4 h-4" />
+            Source
+          </a>
+        )}
+
+        <WhatsAppCTA
+          message={`Hi Hotech, I saw your ${project.title} project and I'd like to discuss a similar system for my business.`}
         >
-          <Github className="w-4 h-4" />
-          Source
-        </a>
-      )}
+          Discuss a Similar Project
+        </WhatsAppCTA>
+      </div>
     </div>
   );
 };

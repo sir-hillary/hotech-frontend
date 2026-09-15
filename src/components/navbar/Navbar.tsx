@@ -1,17 +1,12 @@
 import React, { useEffect, useRef, useState } from "react";
-import {
-  ChevronDown,
-  ExternalLink,
-  Menu,
-  Moon,
-  Sun,
-  X,
-} from "lucide-react";
+import { ChevronDown, ArrowUpRight, Menu, Moon, Sun, X } from "lucide-react";
 import { Link, NavLink, useLocation } from "react-router-dom";
+import { FaWhatsapp } from "react-icons/fa";
 
 import logo_light from "../../assets/logo_light.png";
 import logo_dark from "../../assets/logo_dark.png";
 import { navItems } from "../../config/navigation";
+import { createWhatsAppLink } from "../../utils/whatsapp";
 
 const Navbar = () => {
   const location = useLocation();
@@ -81,10 +76,7 @@ const Navbar = () => {
 
     root.classList.toggle("dark", isDark);
 
-    localStorage.setItem(
-      "hotech-theme",
-      isDark ? "dark" : "light"
-    );
+    localStorage.setItem("hotech-theme", isDark ? "dark" : "light");
   }, [isDark]);
 
   /* -------------------------------------------------------
@@ -156,7 +148,7 @@ const Navbar = () => {
   };
 
   const handleDropdownKeyDown = (
-    event: React.KeyboardEvent<HTMLButtonElement>
+    event: React.KeyboardEvent<HTMLButtonElement>,
   ) => {
     if (
       event.key === "Enter" ||
@@ -174,7 +166,7 @@ const Navbar = () => {
   };
 
   const handleMobileMenuKeyDown = (
-    event: React.KeyboardEvent<HTMLDivElement>
+    event: React.KeyboardEvent<HTMLDivElement>,
   ) => {
     if (event.key === "Escape") {
       closeMenu();
@@ -230,12 +222,15 @@ const Navbar = () => {
             src={currentLogo}
             alt="Hotech"
             className="
-              h-10 w-auto max-w-[160px]
-              object-contain
-              transition-all duration-300
-              group-hover:scale-[1.04]
-              sm:h-15
-            "
+    h-9
+    w-auto
+    max-w-[150px]
+    object-contain
+    transition-all
+    duration-300
+    group-hover:scale-[1.04]
+    sm:h-10
+  "
           />
         </Link>
 
@@ -247,22 +242,14 @@ const Navbar = () => {
           {navItems.map((item) => {
             if (item.type === "dropdown") {
               return (
-                <div
-                  key={item.id}
-                  ref={dropdownRef}
-                  className="relative"
-                >
+                <div key={item.id} ref={dropdownRef} className="relative">
                   <button
                     type="button"
                     aria-haspopup="menu"
                     aria-expanded={isSoftwareOpen}
-                    onClick={() =>
-                      setIsSoftwareOpen((previous) => !previous)
-                    }
+                    onClick={() => setIsSoftwareOpen((previous) => !previous)}
                     onKeyDown={handleDropdownKeyDown}
-                    onMouseEnter={() =>
-                      setIsSoftwareOpen(true)
-                    }
+                    onMouseEnter={() => setIsSoftwareOpen(true)}
                     className={`
                       group relative inline-flex
                       items-center gap-1.5
@@ -306,12 +293,8 @@ const Navbar = () => {
                   <div
                     role="menu"
                     aria-hidden={!isSoftwareOpen}
-                    onMouseEnter={() =>
-                      setIsSoftwareOpen(true)
-                    }
-                    onMouseLeave={() =>
-                      setIsSoftwareOpen(false)
-                    }
+                    onMouseEnter={() => setIsSoftwareOpen(true)}
+                    onMouseLeave={() => setIsSoftwareOpen(false)}
                     className={`
                       absolute left-0 top-full w-64 pt-2
                       origin-top-left
@@ -362,20 +345,12 @@ const Navbar = () => {
                         <a
                           key={child.id}
                           href={child.href}
-                          target={
-                            child.external
-                              ? "_blank"
-                              : undefined
-                          }
+                          target={child.external ? "_blank" : undefined}
                           rel={
-                            child.external
-                              ? "noopener noreferrer"
-                              : undefined
+                            child.external ? "noopener noreferrer" : undefined
                           }
                           role="menuitem"
-                          onClick={() =>
-                            setIsSoftwareOpen(false)
-                          }
+                          onClick={() => setIsSoftwareOpen(false)}
                           className="
                             group/item
                             flex items-center
@@ -396,7 +371,7 @@ const Navbar = () => {
                           <span>{child.label}</span>
 
                           {child.external && (
-                            <ExternalLink
+                            <ArrowUpRight
                               aria-hidden="true"
                               className="
                                 h-3.5 w-3.5
@@ -479,11 +454,7 @@ const Navbar = () => {
           <button
             type="button"
             onClick={toggleTheme}
-            aria-label={
-              isDark
-                ? "Switch to light mode"
-                : "Switch to dark mode"
-            }
+            aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
             className="
               rounded-lg p-2
               text-[var(--hotech-text-muted)]
@@ -496,52 +467,53 @@ const Navbar = () => {
             "
           >
             {isDark ? (
-              <Sun
-                aria-hidden="true"
-                className="h-5 w-5"
-              />
+              <Sun aria-hidden="true" className="h-5 w-5" />
             ) : (
-              <Moon
-                aria-hidden="true"
-                className="h-5 w-5"
-              />
+              <Moon aria-hidden="true" className="h-5 w-5" />
             )}
           </button>
 
           <Link
             to="/contact"
             className="
-              group inline-flex
-              items-center gap-2
-              rounded-xl
-              bg-[var(--hotech-accent)]
-              px-4 py-2.5
-              text-sm font-semibold
-              text-white
-              shadow-md
-              shadow-[var(--hotech-accent)]/20
-              transition-all duration-200
-              hover:-translate-y-0.5
-              hover:shadow-lg
-              hover:shadow-[var(--hotech-accent)]/30
-              active:translate-y-0
-              focus:outline-none
-              focus-visible:ring-2
-              focus-visible:ring-[var(--hotech-focus)]
-              focus-visible:ring-offset-2
-              focus-visible:ring-offset-[var(--hotech-bg)]
-            "
+    group
+    inline-flex
+    items-center
+    gap-2
+    rounded-xl
+    bg-[var(--hotech-accent)]
+    px-4
+    py-2.5
+    text-sm
+    font-semibold
+    text-white
+    shadow-md
+    shadow-[var(--hotech-accent)]/20
+    transition-all
+    duration-200
+    hover:-translate-y-0.5
+    hover:shadow-lg
+    hover:shadow-[var(--hotech-accent)]/30
+    active:translate-y-0
+    focus:outline-none
+    focus-visible:ring-2
+    focus-visible:ring-[var(--hotech-focus)]
+    focus-visible:ring-offset-2
+    focus-visible:ring-offset-[var(--hotech-bg)]
+  "
           >
-            <span>Build Your System</span>
+            <span>Start a Project</span>
 
-            <ExternalLink
+            <ArrowUpRight
               aria-hidden="true"
               className="
-                h-4 w-4
-                transition-transform duration-200
-                group-hover:translate-x-0.5
-                group-hover:-translate-y-0.5
-              "
+      h-4
+      w-4
+      transition-transform
+      duration-200
+      group-hover:translate-x-0.5
+      group-hover:-translate-y-0.5
+    "
             />
           </Link>
         </div>
@@ -554,11 +526,7 @@ const Navbar = () => {
           <button
             type="button"
             onClick={toggleTheme}
-            aria-label={
-              isDark
-                ? "Switch to light mode"
-                : "Switch to dark mode"
-            }
+            aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
             className="
               rounded-lg p-2
               text-[var(--hotech-text-muted)]
@@ -571,15 +539,9 @@ const Navbar = () => {
             "
           >
             {isDark ? (
-              <Sun
-                aria-hidden="true"
-                className="h-5 w-5"
-              />
+              <Sun aria-hidden="true" className="h-5 w-5" />
             ) : (
-              <Moon
-                aria-hidden="true"
-                className="h-5 w-5"
-              />
+              <Moon aria-hidden="true" className="h-5 w-5" />
             )}
           </button>
 
@@ -601,10 +563,7 @@ const Navbar = () => {
               focus-visible:ring-[var(--hotech-focus)]
             "
           >
-            <Menu
-              aria-hidden="true"
-              className="h-6 w-6"
-            />
+            <Menu aria-hidden="true" className="h-6 w-6" />
           </button>
         </div>
       </nav>
@@ -621,11 +580,7 @@ const Navbar = () => {
         onKeyDown={handleMobileMenuKeyDown}
         className={`
           fixed inset-0 z-50 lg:hidden
-          ${
-            isOpen
-              ? "visible"
-              : "invisible pointer-events-none"
-          }
+          ${isOpen ? "visible" : "invisible pointer-events-none"}
         `}
       >
         {/* Backdrop */}
@@ -639,11 +594,7 @@ const Navbar = () => {
             bg-black/60
             backdrop-blur-sm
             transition-opacity duration-300
-            ${
-              isOpen
-                ? "opacity-100"
-                : "opacity-0"
-            }
+            ${isOpen ? "opacity-100" : "opacity-0"}
           `}
         />
 
@@ -660,11 +611,7 @@ const Navbar = () => {
             bg-[var(--hotech-surface)]
             shadow-2xl
             transition-transform duration-300 ease-out
-            ${
-              isOpen
-                ? "translate-x-0"
-                : "translate-x-full"
-            }
+            ${isOpen ? "translate-x-0" : "translate-x-full"}
           `}
         >
           {/* Drawer Header */}
@@ -716,10 +663,7 @@ const Navbar = () => {
                 focus-visible:ring-[var(--hotech-focus)]
               "
             >
-              <X
-                aria-hidden="true"
-                className="h-5 w-5"
-              />
+              <X aria-hidden="true" className="h-5 w-5" />
             </button>
           </div>
 
@@ -730,16 +674,11 @@ const Navbar = () => {
               {navItems.map((item) => {
                 if (item.type === "dropdown") {
                   return (
-                    <div
-                      key={item.id}
-                      className="rounded-xl"
-                    >
+                    <div key={item.id} className="rounded-xl">
                       <button
                         type="button"
                         onClick={() =>
-                          setIsSoftwareOpen(
-                            (previous) => !previous
-                          )
+                          setIsSoftwareOpen((previous) => !previous)
                         }
                         aria-expanded={isSoftwareOpen}
                         className="
@@ -808,23 +747,18 @@ const Navbar = () => {
                               pl-3
                             "
                           >
-                            {item.children.map(
-                              (child) => (
-                                <a
-                                  key={child.id}
-                                  href={child.href}
-                                  target={
-                                    child.external
-                                      ? "_blank"
-                                      : undefined
-                                  }
-                                  rel={
-                                    child.external
-                                      ? "noopener noreferrer"
-                                      : undefined
-                                  }
-                                  onClick={closeMenu}
-                                  className="
+                            {item.children.map((child) => (
+                              <a
+                                key={child.id}
+                                href={child.href}
+                                target={child.external ? "_blank" : undefined}
+                                rel={
+                                  child.external
+                                    ? "noopener noreferrer"
+                                    : undefined
+                                }
+                                onClick={closeMenu}
+                                className="
                                     flex
                                     items-center
                                     justify-between
@@ -840,23 +774,20 @@ const Navbar = () => {
                                     focus-visible:ring-2
                                     focus-visible:ring-[var(--hotech-focus)]
                                   "
-                                >
-                                  <span>
-                                    {child.label}
-                                  </span>
+                              >
+                                <span>{child.label}</span>
 
-                                  {child.external && (
-                                    <ExternalLink
-                                      aria-hidden="true"
-                                      className="
+                                {child.external && (
+                                  <ArrowUpRight
+                                    aria-hidden="true"
+                                    className="
                                         h-3.5 w-3.5
                                         opacity-60
                                       "
-                                    />
-                                  )}
-                                </a>
-                              )
-                            )}
+                                  />
+                                )}
+                              </a>
+                            ))}
                           </div>
                         </div>
                       </div>
@@ -905,50 +836,82 @@ const Navbar = () => {
 
           <div
             className="
-              border-t
-              border-[var(--hotech-border)]
-              p-4
-            "
+    space-y-2
+    border-t
+    border-[var(--hotech-border)]
+    p-4
+  "
           >
             <Link
               to="/contact"
               onClick={closeMenu}
               className="
-                group
-                flex w-full
-                items-center
-                justify-center
-                gap-2
-                rounded-xl
-                bg-[var(--hotech-accent)]
-                px-4 py-3
-                text-sm font-semibold
-                text-white
-                shadow-md
-                shadow-[var(--hotech-accent)]/20
-                transition-all
-                hover:-translate-y-0.5
-                hover:shadow-lg
-                hover:shadow-[var(--hotech-accent)]/30
-                focus:outline-none
-                focus-visible:ring-2
-                focus-visible:ring-[var(--hotech-focus)]
-                focus-visible:ring-offset-2
-                focus-visible:ring-offset-[var(--hotech-bg)]
-              "
+      group
+      flex w-full
+      items-center
+      justify-center
+      gap-2
+      rounded-xl
+      bg-[var(--hotech-accent)]
+      px-4 py-3
+      text-sm font-semibold
+      text-white
+      shadow-md
+      shadow-[var(--hotech-accent)]/20
+      transition-all
+      hover:-translate-y-0.5
+      hover:shadow-lg
+      hover:shadow-[var(--hotech-accent)]/30
+      focus:outline-none
+      focus-visible:ring-2
+      focus-visible:ring-[var(--hotech-focus)]
+      focus-visible:ring-offset-2
+      focus-visible:ring-offset-[var(--hotech-bg)]
+    "
             >
-              <span>Build Your System</span>
+              <span>Start a Project</span>
 
-              <ExternalLink
+              <ArrowUpRight
                 aria-hidden="true"
                 className="
-                  h-4 w-4
-                  transition-transform
-                  group-hover:translate-x-0.5
-                  group-hover:-translate-y-0.5
-                "
+        h-4 w-4
+        transition-transform
+        group-hover:translate-x-0.5
+        group-hover:-translate-y-0.5
+      "
               />
             </Link>
+
+            <a
+              href={createWhatsAppLink()}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={closeMenu}
+              className="
+      flex w-full
+      items-center
+      justify-center
+      gap-2
+      rounded-xl
+      border
+      border-[var(--hotech-border)]
+      bg-[var(--hotech-surface)]
+      px-4 py-3
+      text-sm font-semibold
+      text-[var(--hotech-text)]
+      transition-all
+      hover:border-[#25D366]/40
+      hover:bg-[#25D366]/10
+      hover:text-[#25D366]
+      focus:outline-none
+      focus-visible:ring-2
+      focus-visible:ring-[var(--hotech-focus)]
+    "
+            >
+              <FaWhatsapp aria-hidden="true" className="h-5 w-5" />
+
+              <span>Chat on WhatsApp</span>
+            </a>
           </div>
         </aside>
       </div>

@@ -14,6 +14,7 @@ import { contactAPI } from "../utils/api";
 import { brand } from "../data/brand";
 import { contactInfo, socialLinks } from "../config/contact";
 import { services } from "../data/services";
+import WhatsAppCTA from "../components/common/whatsappCTA";
 
 interface ContactFormData {
   name: string;
@@ -76,7 +77,7 @@ const Contact = () => {
       subject: String(
         formData.get("subject") ??
           formData.get("service") ??
-          "Website Project Inquiry"
+          "Website Project Inquiry",
       ).trim(),
     };
 
@@ -113,7 +114,7 @@ const Contact = () => {
       setError(
         err instanceof Error
           ? err.message
-          : "Something went wrong. Please try again."
+          : "Something went wrong. Please try again.",
       );
 
       setTimeout(() => {
@@ -167,9 +168,7 @@ const Contact = () => {
             "
           >
             Let's turn your{" "}
-            <span className="text-hotech-accent">
-              idea into a system.
-            </span>
+            <span className="text-hotech-accent">idea into a system.</span>
           </motion.h1>
 
           <motion.p
@@ -183,8 +182,8 @@ const Contact = () => {
               leading-relaxed
             "
           >
-            {brand.belief} Tell us what you are trying to improve, automate,
-            or build and we will help you find a practical way forward.
+            {brand.belief} Tell us what you are trying to improve, automate, or
+            build and we will help you find a practical way forward.
           </motion.p>
         </div>
       </section>
@@ -195,7 +194,6 @@ const Contact = () => {
       <section className="relative px-4 sm:px-6 lg:px-8 pb-20 lg:pb-28">
         <div className="max-w-7xl mx-auto">
           <div className="grid lg:grid-cols-5 gap-8 lg:gap-12">
-
             {/* =====================================================
                 CONTACT INFORMATION
             ===================================================== */}
@@ -230,6 +228,19 @@ const Contact = () => {
                   </p>
                 </div>
 
+                <div className="mb-6">
+                  <WhatsAppCTA
+                    message="Hi Hotech, I'd like to discuss a project. I have a problem I'd like help solving."
+                    className="w-full"
+                  >
+                    Chat on WhatsApp
+                  </WhatsAppCTA>
+
+                  <p className="mt-3 text-xs text-center text-hotech-text-subtle">
+                    Prefer a quick conversation? Start here.
+                  </p>
+                </div>
+
                 <div className="space-y-4">
                   {contactInfo.map((info, index) => (
                     <motion.a
@@ -253,13 +264,13 @@ const Contact = () => {
                     >
                       <div
                         className="
-                          flex-shrink-0 p-3
-                          rounded-xl
-                          border border-hotech-border
-                          bg-hotech-surface
-                          group-hover:border-hotech-accent/30
-                          transition-colors duration-300
-                        "
+  p-3 rounded-xl
+  border border-hotech-border
+  bg-hotech-surface-elevated
+  hover:border-hotech-accent/30
+  hover:bg-hotech-accent/10
+  transition-all duration-300
+"
                       >
                         <info.icon className="w-5 h-5 text-hotech-accent" />
                       </div>
@@ -363,24 +374,21 @@ const Contact = () => {
               >
                 <div className="mb-8">
                   <p className="text-sm font-medium text-hotech-accent mb-2">
-                    PROJECT INQUIRY
+                    START A PROJECT
                   </p>
 
                   <h2 className="text-2xl lg:text-3xl font-bold text-hotech-text">
-                    Tell us what you need.
+                    Tell us what you are trying to solve.
                   </h2>
 
-                  <p className="mt-3 text-hotech-text-muted">
-                    Give us enough context to understand the problem. We will
-                    take it from there.
+                  <p className="mt-3 text-hotech-text-muted leading-relaxed">
+                    You don't need a technical specification. Tell us what is
+                    happening today, what you would like to improve, and we'll
+                    help you work out the next step.
                   </p>
                 </div>
 
-                <form
-                  ref={formRef}
-                  onSubmit={sendEmail}
-                  className="space-y-6"
-                >
+                <form ref={formRef} onSubmit={sendEmail} className="space-y-6">
                   {/* Name + Email */}
                   <div className="grid sm:grid-cols-2 gap-5">
                     <div>
@@ -453,7 +461,7 @@ const Contact = () => {
                       id="company"
                       name="company"
                       type="text"
-                      placeholder="Your business name"
+                      placeholder="Your business, school, organization, or name"
                       className="
                         w-full px-4 py-3.5 rounded-xl
                         border border-hotech-border
@@ -510,7 +518,7 @@ const Contact = () => {
                       htmlFor="message"
                       className="block mb-2 text-sm font-medium text-hotech-text-muted"
                     >
-                      Tell us about the problem *
+                      What are you trying to solve? *
                     </label>
 
                     <textarea
@@ -518,7 +526,7 @@ const Contact = () => {
                       name="message"
                       rows={7}
                       required
-                      placeholder="What are you currently doing manually? What would you like to improve, automate, or build?"
+                      placeholder="Tell us what you're currently doing, what is slowing you down, or what you'd like to build..."
                       className="
                         w-full px-4 py-3.5 rounded-xl
                         border border-hotech-border
@@ -605,7 +613,7 @@ const Contact = () => {
                       </>
                     ) : (
                       <>
-                        Send Project Inquiry
+                        Send Inquiry
                         <Send className="w-4 h-4" />
                       </>
                     )}
@@ -704,34 +712,49 @@ const Contact = () => {
             <div className="relative">
               <Clock3 className="w-8 h-8 text-hotech-accent mx-auto mb-5" />
 
+              <p className="text-sm font-medium tracking-wide text-hotech-accent mb-3">
+                NOT READY TO FILL OUT THE FORM?
+              </p>
+
               <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-hotech-text">
-                Not sure what you need yet?
+                Start with a conversation.
               </h2>
 
               <p className="max-w-2xl mx-auto mt-4 text-hotech-text-muted leading-relaxed">
-                That's okay. Start with the problem. A conversation can help
-                clarify whether you need a new system, automation, an
-                integration, or simply a better way of doing things.
+                That's okay. You don't need to have everything figured out. Tell
+                us what you're trying to improve, automate, or build, and we'll
+                help you work out the next step.
               </p>
 
-              <Link
-                to="/services"
-                className="
-                  inline-flex items-center gap-2
-                  mt-7 px-6 py-3
-                  rounded-xl
-                  border border-hotech-border
-                  bg-hotech-surface-elevated
-                  text-hotech-text-muted
-                  font-medium
-                  hover:border-hotech-accent/40
-                  hover:text-hotech-accent
-                  transition-all
-                "
-              >
-                Explore Our Services
-                <ArrowRight className="w-4 h-4" />
-              </Link>
+              <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mt-7">
+                <WhatsAppCTA message="Hi Hotech, I'd like to discuss a project. I'm not completely sure what solution I need yet.">
+                  Chat on WhatsApp
+                </WhatsAppCTA>
+        
+                <Link
+                  to="/portfolio"
+                  className="
+    inline-flex items-center justify-center gap-2
+    px-6 py-3
+    rounded-xl
+    border border-hotech-border
+    bg-hotech-surface-elevated
+    text-hotech-text-muted
+    font-medium
+    hover:border-hotech-accent/40
+    hover:text-hotech-accent
+    transition-all duration-300
+  "
+                >
+                  Explore Our Work
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+              
+              </div>
+
+              <p className="mt-5 text-xs text-hotech-text-subtle">
+                Prefer to see what we build first? Explore our work.
+              </p>
             </div>
           </div>
         </div>

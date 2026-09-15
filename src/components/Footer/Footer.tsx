@@ -7,7 +7,9 @@ import logoDark from "../../assets/logo_dark.png";
 
 import { brand } from "../../data/brand";
 import { services } from "../../data/services";
-import { socialLinks } from "../../config/contact";
+import { contactConfig, socialLinks } from "../../config/contact";
+import { createWhatsAppLink } from "../../utils/whatsapp";
+import { FaWhatsapp } from "react-icons/fa6";
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
@@ -17,7 +19,7 @@ const Footer = () => {
   // =========================================================
 
   const [isDarkTheme, setIsDarkTheme] = useState(() =>
-    document.documentElement.classList.contains("dark")
+    document.documentElement.classList.contains("dark"),
   );
 
   useEffect(() => {
@@ -43,14 +45,9 @@ const Footer = () => {
 
   const companyLinks = [
     { name: "About", path: "/about" },
-    { name: "Solutions", path: "/services" },
-    { name: "Projects", path: "/portfolio" },
+    { name: "Services", path: "/services" },
+    { name: "Portfolio", path: "/portfolio" },
     { name: "Contact", path: "/contact" },
-  ];
-
-  const legalLinks = [
-    { name: "Privacy Policy", path: "/privacy" },
-    { name: "Terms of Service", path: "/terms" },
   ];
 
   return (
@@ -290,60 +287,65 @@ const Footer = () => {
           <div className="lg:col-span-2">
             <h3
               className="
-                mb-5
-                text-sm font-semibold
-                text-[var(--hotech-text)]
-              "
+    mb-5
+    text-sm font-semibold
+    text-[var(--hotech-text)]
+  "
             >
-              What We Build
+              Services
             </h3>
 
             <ul className="space-y-3">
-              {services.slice(0, 5).map((service) => {
+              {services.map((service) => {
                 const serviceLabel =
                   "name" in service && typeof service.name === "string"
                     ? service.name
                     : "title" in service && typeof service.title === "string"
                       ? service.title
-                      : "Service";
+                      : null;
 
-                const serviceHref =
-                  "href" in service && typeof service.href === "string"
-                    ? service.href
-                    : "#";
+                if (!serviceLabel) return null;
 
                 return (
-                  <li key={serviceHref === "#" ? serviceLabel : serviceHref}>
-                    <a
-                      href={serviceHref}
+                  <li key={serviceLabel}>
+                    <Link
+                      to="/services"
                       className="
-                        group inline-flex
-                        items-center gap-2
-                        text-sm
-                        text-[var(--hotech-text-muted)]
-                        transition-colors duration-200
-                        hover:text-[var(--hotech-accent)]
-                      "
+          group
+          inline-flex
+          items-center
+          gap-2
+          text-sm
+          text-[var(--hotech-text-muted)]
+          transition-colors
+          duration-200
+          hover:text-[var(--hotech-accent)]
+        "
                     >
                       <span
+                        aria-hidden="true"
                         className="
-                          h-1 w-1 rounded-full
-                          bg-[var(--hotech-accent)]
-                          opacity-0
-                          transition-opacity duration-200
-                          group-hover:opacity-100
-                        "
+            h-1
+            w-1
+            rounded-full
+            bg-[var(--hotech-accent)]
+            opacity-0
+            transition-opacity
+            duration-200
+            group-hover:opacity-100
+          "
                       />
 
                       <span
                         className="
-                          transition-transform duration-200
-                          group-hover:translate-x-0.5
-                        "
+            transition-transform
+            duration-200
+            group-hover:translate-x-0.5
+          "
                       >
                         {serviceLabel}
                       </span>
-                    </a>
+                    </Link>
                   </li>
                 );
               })}
@@ -379,35 +381,35 @@ const Footer = () => {
             <Link
               to="/contact"
               className="
-                group inline-flex
-                items-center gap-2
-                rounded-xl
-                bg-[var(--hotech-accent)]
-                px-4 py-2.5
-                text-sm font-semibold
-                text-white
-                shadow-md
-                shadow-[var(--hotech-accent)]/20
-                transition-all duration-200
-                hover:-translate-y-0.5
-                hover:shadow-lg
-                hover:shadow-[var(--hotech-accent)]/30
-                focus:outline-none
-                focus-visible:ring-2
-                focus-visible:ring-[var(--hotech-focus)]
-                focus-visible:ring-offset-2
-                focus-visible:ring-offset-[var(--hotech-surface)]
-              "
+    group inline-flex
+    items-center gap-2
+    rounded-xl
+    bg-[var(--hotech-accent)]
+    px-4 py-2.5
+    text-sm font-semibold
+    text-white
+    shadow-md
+    shadow-[var(--hotech-accent)]/20
+    transition-all duration-200
+    hover:-translate-y-0.5
+    hover:shadow-lg
+    hover:shadow-[var(--hotech-accent)]/30
+    focus:outline-none
+    focus-visible:ring-2
+    focus-visible:ring-[var(--hotech-focus)]
+    focus-visible:ring-offset-2
+    focus-visible:ring-offset-[var(--hotech-surface)]
+  "
             >
-              Start a Conversation
+              Start a Project
               <ArrowUpRight
                 aria-hidden="true"
                 className="
-                  h-4 w-4
-                  transition-transform duration-200
-                  group-hover:translate-x-0.5
-                  group-hover:-translate-y-0.5
-                "
+      h-4 w-4
+      transition-transform duration-200
+      group-hover:translate-x-0.5
+      group-hover:-translate-y-0.5
+    "
               />
             </Link>
 
@@ -415,28 +417,44 @@ const Footer = () => {
 
             <div className="mt-6 space-y-3">
               <a
-                href="mailto:h.o.omondi15@gmail.com"
+                href={`mailto:${contactConfig.email}`}
                 className="
-                  flex items-center gap-3
-                  text-sm
-                  text-[var(--hotech-text-muted)]
-                  transition-colors
-                  hover:text-[var(--hotech-accent)]
-                "
+    flex items-center gap-3
+    text-sm
+    text-[var(--hotech-text-muted)]
+    transition-colors
+    hover:text-[var(--hotech-accent)]
+  "
               >
                 <Mail className="h-4 w-4 shrink-0" />
-                <span>h.o.omondi15@gmail.com</span>
+                <span>{contactConfig.email}</span>
+              </a>
+
+              <a
+                href={createWhatsAppLink()}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="
+    flex items-center gap-3
+    text-sm
+    text-[var(--hotech-text-muted)]
+    transition-colors
+    hover:text-[#25D366]
+  "
+              >
+                <FaWhatsapp className="h-4 w-4 shrink-0" />
+                <span>Chat on WhatsApp</span>
               </a>
 
               <div
                 className="
-                  flex items-center gap-3
-                  text-sm
-                  text-[var(--hotech-text-muted)]
-                "
+    flex items-center gap-3
+    text-sm
+    text-[var(--hotech-text-muted)]
+  "
               >
                 <MapPin className="h-4 w-4 shrink-0" />
-                <span>Nairobi, Kenya</span>
+                <span>Nairobi, Kenya · Serving clients remotely</span>
               </div>
             </div>
           </div>
@@ -488,48 +506,40 @@ const Footer = () => {
 
         <div
           className="
-            flex flex-col
-            gap-5
-            pt-7
-            sm:flex-row
-            sm:items-center
-            sm:justify-between
-          "
+    flex flex-col
+    gap-3
+    pt-7
+    sm:flex-row
+    sm:items-center
+    sm:justify-between
+  "
         >
           <p
             className="
-              text-xs
-              text-[var(--hotech-text-muted)]
-            "
+      text-xs
+      text-[var(--hotech-text-muted)]
+    "
           >
             © {currentYear}{" "}
             <span
               className="
-                font-semibold
-                text-[var(--hotech-text)]
-              "
+        font-semibold
+        text-[var(--hotech-text)]
+      "
             >
               {brand.name}
             </span>
             . All rights reserved.
           </p>
 
-          <div className="flex flex-wrap items-center gap-4">
-            {legalLinks.map((link) => (
-              <Link
-                key={link.path}
-                to={link.path}
-                className="
-                  text-xs
-                  text-[var(--hotech-text-muted)]
-                  transition-colors
-                  hover:text-[var(--hotech-accent)]
-                "
-              >
-                {link.name}
-              </Link>
-            ))}
-          </div>
+          <p
+            className="
+      text-xs
+      text-[var(--hotech-text-muted)]
+    "
+          >
+            Built in Nairobi, Kenya.
+          </p>
         </div>
 
         {/* =====================================================

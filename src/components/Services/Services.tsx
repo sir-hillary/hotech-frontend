@@ -13,6 +13,7 @@ import { Link } from "react-router-dom";
 
 import { services } from "../../data/services";
 import { processSteps } from "../../data/process";
+import WhatsAppCTA from "../common/whatsappCTA";
 
 const Services = () => {
   const whyChooseUs = [
@@ -127,9 +128,9 @@ const Services = () => {
               sm:leading-8
             "
           >
-            Hotech Studio builds practical digital systems that replace
-            manual and repetitive workflows with simpler, more reliable ways
-            of working.
+            Hotech Studio builds practical digital systems that replace manual
+            and repetitive workflows with simpler, more reliable ways of
+            working.
           </motion.p>
         </div>
       </section>
@@ -283,6 +284,14 @@ const Services = () => {
                         </li>
                       ))}
                     </ul>
+                    <div className="mt-6 border-t border-[var(--hotech-border)] pt-5">
+                      <WhatsAppCTA
+                        message={`Hi Hotech, I'm interested in your ${service.title} service and I'd like to discuss how it could help my business.`}
+                        className="w-full"
+                      >
+                        Discuss This Solution
+                      </WhatsAppCTA>
+                    </div>
                   </div>
                 </motion.article>
               );
@@ -372,9 +381,7 @@ const Services = () => {
                       Step {step.step}
                     </span>
 
-                    <h3 className="mt-2 text-lg font-semibold">
-                      {step.title}
-                    </h3>
+                    <h3 className="mt-2 text-lg font-semibold">{step.title}</h3>
 
                     <p className="mt-2 text-sm leading-6 text-[var(--hotech-text-muted)]">
                       {step.description}
@@ -403,8 +410,8 @@ const Services = () => {
             </h2>
 
             <p className="mt-4 leading-7 text-[var(--hotech-text-muted)]">
-              We don't build software simply because we can. Every system
-              should have a clear purpose and make something better.
+              We don't build software simply because we can. Every system should
+              have a clear purpose and make something better.
             </p>
           </div>
 
@@ -444,9 +451,7 @@ const Services = () => {
                     <Icon className="h-5 w-5" />
                   </div>
 
-                  <h3 className="mb-2 text-lg font-semibold">
-                    {item.title}
-                  </h3>
+                  <h3 className="mb-2 text-lg font-semibold">{item.title}</h3>
 
                   <p className="text-sm leading-6 text-[var(--hotech-text-muted)]">
                     {item.description}
@@ -503,58 +508,59 @@ const Services = () => {
 
             <p className="mx-auto mt-4 max-w-2xl text-base leading-7 text-[var(--hotech-text-muted)]">
               Tell us what is slowing your business down, what you want to
-              automate, or what you want to build. We'll help you figure out
-              the practical next step.
+              automate, or what you want to build. We'll help you figure out the
+              practical next step.
             </p>
 
             <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
               <Link
                 to="/contact"
                 className="
-                  group inline-flex items-center justify-center gap-2
-                  rounded-xl
-                  bg-[var(--hotech-accent)]
-                  px-6 py-3
-                  text-sm font-semibold text-white
-                  shadow-lg
-                  shadow-[var(--hotech-accent)]/20
-                  transition-all duration-200
-                  hover:-translate-y-0.5
-                  hover:shadow-xl
-                  hover:shadow-[var(--hotech-accent)]/30
-                  focus:outline-none
-                  focus-visible:ring-2
-                  focus-visible:ring-[var(--hotech-focus)]
-                "
+      group inline-flex items-center justify-center gap-2
+      rounded-xl
+      bg-[var(--hotech-accent)]
+      px-6 py-3
+      text-sm font-semibold text-white
+      shadow-lg
+      shadow-[var(--hotech-accent)]/20
+      transition-all duration-200
+      hover:-translate-y-0.5
+      hover:shadow-xl
+      hover:shadow-[var(--hotech-accent)]/30
+      focus:outline-none
+      focus-visible:ring-2
+      focus-visible:ring-[var(--hotech-focus)]
+    "
               >
                 Start a Conversation
-
                 <ArrowRight
                   className="
-                    h-4 w-4
-                    transition-transform
-                    group-hover:translate-x-1
-                  "
+        h-4 w-4
+        transition-transform
+        group-hover:translate-x-1
+      "
                 />
               </Link>
+
+              <WhatsAppCTA>Chat on WhatsApp</WhatsAppCTA>
 
               <Link
                 to="/portfolio"
                 className="
-                  inline-flex items-center justify-center gap-2
-                  rounded-xl
-                  border border-[var(--hotech-border)]
-                  bg-[var(--hotech-bg)]/50
-                  px-6 py-3
-                  text-sm font-semibold
-                  text-[var(--hotech-text)]
-                  transition-all duration-200
-                  hover:border-[var(--hotech-accent)]/40
-                  hover:bg-[var(--hotech-accent)]/5
-                  focus:outline-none
-                  focus-visible:ring-2
-                  focus-visible:ring-[var(--hotech-focus)]
-                "
+      inline-flex items-center justify-center gap-2
+      rounded-xl
+      border border-[var(--hotech-border)]
+      bg-[var(--hotech-bg)]/50
+      px-6 py-3
+      text-sm font-semibold
+      text-[var(--hotech-text)]
+      transition-all duration-200
+      hover:border-[var(--hotech-accent)]/40
+      hover:bg-[var(--hotech-accent)]/5
+      focus:outline-none
+      focus-visible:ring-2
+      focus-visible:ring-[var(--hotech-focus)]
+    "
               >
                 See Our Work
               </Link>

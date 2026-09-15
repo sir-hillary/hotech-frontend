@@ -10,6 +10,7 @@ import {
 import { Link } from "react-router-dom";
 
 import { brand } from "../../data/brand";
+import WhatsAppCTA from "../../components/common/whatsappCTA";
 
 const Hero = () => {
   const capabilities = [
@@ -23,7 +24,7 @@ const Hero = () => {
     },
     {
       icon: Layers3,
-      label: "Scalable Architecture",
+      label: "Business Dashboards",
     },
   ];
 
@@ -217,9 +218,7 @@ const Hero = () => {
                 />
               </span>
 
-              <span className="truncate">
-                {brand.tagline}
-              </span>
+              <span className="truncate">{brand.tagline}</span>
             </motion.div>
 
             {/* Main headline */}
@@ -328,97 +327,100 @@ const Hero = () => {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.65 }}
               className="
-                mt-9
-                flex
-                flex-col
-                gap-3
-                sm:flex-row
-              "
+    mt-9
+    flex
+    flex-col
+    gap-3
+    sm:flex-row
+    sm:flex-wrap
+  "
             >
               <Link
                 to="/contact"
                 className="
-                  group
-                  inline-flex
-                  items-center
-                  justify-center
-                  gap-2
-                  rounded-xl
-                  bg-[var(--hotech-accent)]
-                  px-6
-                  py-3.5
-                  text-sm
-                  font-semibold
-                  text-white
-                  shadow-lg
-                  shadow-[var(--hotech-accent)]/20
-                  transition-all
-                  duration-200
-                  hover:-translate-y-0.5
-                  hover:shadow-xl
-                  hover:shadow-[var(--hotech-accent)]/30
-                  focus:outline-none
-                  focus-visible:ring-2
-                  focus-visible:ring-[var(--hotech-focus)]
-                  focus-visible:ring-offset-2
-                  focus-visible:ring-offset-[var(--hotech-bg)]
-                "
+      group
+      inline-flex
+      items-center
+      justify-center
+      gap-2
+      rounded-xl
+      bg-[var(--hotech-accent)]
+      px-6
+      py-3.5
+      text-sm
+      font-semibold
+      text-white
+      shadow-lg
+      shadow-[var(--hotech-accent)]/20
+      transition-all
+      duration-200
+      hover:-translate-y-0.5
+      hover:shadow-xl
+      hover:shadow-[var(--hotech-accent)]/30
+      focus:outline-none
+      focus-visible:ring-2
+      focus-visible:ring-[var(--hotech-focus)]
+      focus-visible:ring-offset-2
+      focus-visible:ring-offset-[var(--hotech-bg)]
+    "
               >
                 Build Your System
-
                 <ArrowRight
                   aria-hidden="true"
                   className="
-                    h-4
-                    w-4
-                    transition-transform
-                    duration-200
-                    group-hover:translate-x-1
-                  "
+        h-4
+        w-4
+        transition-transform
+        duration-200
+        group-hover:translate-x-1
+      "
                 />
               </Link>
+
+              <WhatsAppCTA message="Hi Hotech, I'd like to discuss a project and explore how you can help me build a practical digital system.">
+                Chat on WhatsApp
+              </WhatsAppCTA>
 
               <Link
                 to="/portfolio"
                 className="
-                  group
-                  inline-flex
-                  items-center
-                  justify-center
-                  gap-2
-                  rounded-xl
-                  border
-                  border-[var(--hotech-border)]
-                  bg-[var(--hotech-surface)]/60
-                  px-6
-                  py-3.5
-                  text-sm
-                  font-semibold
-                  text-[var(--hotech-text)]
-                  backdrop-blur-md
-                  transition-all
-                  duration-200
-                  hover:-translate-y-0.5
-                  hover:border-[var(--hotech-accent)]/40
-                  hover:bg-[var(--hotech-accent)]/5
-                  hover:text-[var(--hotech-accent)]
-                  focus:outline-none
-                  focus-visible:ring-2
-                  focus-visible:ring-[var(--hotech-focus)]
-                "
+      group
+      inline-flex
+      items-center
+      justify-center
+      gap-2
+      rounded-xl
+      border
+      border-[var(--hotech-border)]
+      bg-[var(--hotech-surface)]/60
+      px-6
+      py-3.5
+      text-sm
+      font-semibold
+      text-[var(--hotech-text)]
+      backdrop-blur-md
+      transition-all
+      duration-200
+      hover:-translate-y-0.5
+      hover:border-[var(--hotech-accent)]/40
+      hover:bg-[var(--hotech-accent)]/5
+      hover:text-[var(--hotech-accent)]
+      focus:outline-none
+      focus-visible:ring-2
+      focus-visible:ring-[var(--hotech-focus)]
+    "
               >
                 Explore Our Work
-
                 <ArrowUpRight
                   aria-hidden="true"
                   className="
-                    h-4
-                    w-4
-                    transition-transform
-                    duration-200
-                    group-hover:translate-x-0.5
-                    group-hover:-translate-y-0.5
-                  "
+        h-4
+        w-4
+        transition-transform
+        duration-200
+        group-hover:translate-x-0.5
+        group-hover:-translate-y-0.5
+      "
                 />
               </Link>
             </motion.div>
@@ -515,10 +517,7 @@ const Hero = () => {
                       text-[var(--hotech-accent)]
                     "
                   >
-                    <Code2
-                      aria-hidden="true"
-                      className="h-5 w-5"
-                    />
+                    <Code2 aria-hidden="true" className="h-5 w-5" />
                   </div>
 
                   <div>
@@ -570,7 +569,6 @@ const Hero = () => {
                       bg-[var(--hotech-accent)]
                     "
                   />
-
                   Ready
                 </span>
               </div>
@@ -621,10 +619,7 @@ const Hero = () => {
                             text-[var(--hotech-accent)]
                           "
                         >
-                          <Icon
-                            aria-hidden="true"
-                            className="h-5 w-5"
-                          />
+                          <Icon aria-hidden="true" className="h-5 w-5" />
                         </div>
 
                         <p
@@ -671,22 +666,22 @@ const Hero = () => {
                 >
                   <p
                     className="
-                      text-xs
-                      text-[var(--hotech-text-muted)]
-                    "
+    text-xs
+    text-[var(--hotech-text-muted)]
+  "
                   >
-                    Philosophy
+                    Designed For
                   </p>
 
                   <p
                     className="
-                      mt-1
-                      text-sm
-                      font-semibold
-                      text-[var(--hotech-text)]
-                    "
+    mt-1
+    text-sm
+    font-semibold
+    text-[var(--hotech-text)]
+  "
                   >
-                    Practical
+                    Real Workflows
                   </p>
                 </div>
 
@@ -765,22 +760,22 @@ const Hero = () => {
                   <div>
                     <p
                       className="
-                        text-[10px]
-                        font-medium
-                        text-[var(--hotech-text-muted)]
-                      "
+    text-xs
+    text-[var(--hotech-text-muted)]
+  "
                     >
-                      Designed to
+                      Focused On
                     </p>
 
                     <p
                       className="
-                        text-xs
-                        font-semibold
-                        text-[var(--hotech-text)]
-                      "
+    mt-1
+    text-sm
+    font-semibold
+    text-[var(--hotech-text)]
+  "
                     >
-                      Simplify Work
+                      Better Operations
                     </p>
                   </div>
                 </div>
