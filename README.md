@@ -1,12 +1,73 @@
-# React + Vite
+# Hotech Studios — Official Website
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+**Practical Technology. Real Solutions.**
 
-Currently, two official plugins are available:
+The official website of **Hotech Studios**, an independent software development brand founded by Hillary Omondi Ochieng.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+Hotech Studios builds practical digital solutions that help businesses, schools, startups, and individuals improve their operations through technology.
 
-## Expanding the ESLint configuration
+## About the Project
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+This repository contains the frontend application for the Hotech Studios website. It introduces the brand, communicates its services, and provides visitors with a way to explore its work and connect for software development projects.
+
+## Services
+
+- Custom web application development
+- Backend development and REST API integration
+- Database design and integration
+- Business process digitization
+- E-commerce and inventory management systems
+- AI-powered solutions and workflow automation
+
+## Technology Stack
+
+- React
+- JavaScript / TypeScript (use only what this repository actually contains)
+- Vite
+- Tailwind CSS (if used)
+- React Router (if used)
+- Lucide React (if used)
+
+## Getting Started
+
+### Prerequisites
+
+- Node.js
+- npm
+
+### Installation
+
+```bash
+git clone https://github.com/sir-hillary/hotech-frontend.git
+cd hotech-frontend
+npm install
+```
+
+### Development
+
+```bash
+npm run dev
+```
+
+### Production Build
+
+```bash
+npm run build
+```
+
+## Live Website
+
+[Visit Hotech Studios](https://hotechstudios.vercel.app)
+
+## Developer
+
+**Hillary Omondi Ochieng**  
+Founder & Independent Software Developer — Hotech Studios
+
+- [GitHub](https://github.com/sir-hillary)
+- [LinkedIn](https://www.linkedin.com/in/hillary-omondi-13827a21b)
+- [Hotech Studios](https://hotechstudios.vercel.app)
+
+---
+
+*Practical Technology. Real Solutions.*
