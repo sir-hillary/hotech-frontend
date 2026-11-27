@@ -22,11 +22,11 @@ This repository contains the frontend application for the Hotech Studios website
 ## Technology Stack
 
 - React
-- JavaScript / TypeScript (use only what this repository actually contains)
+- JavaScript / TypeScript
 - Vite
-- Tailwind CSS (if used)
-- React Router (if used)
-- Lucide React (if used)
+- Tailwind CSS 
+- React Router 
+- Lucide React
 
 ## Getting Started
 
