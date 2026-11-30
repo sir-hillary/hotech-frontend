@@ -1,12 +1,21 @@
 export interface ContactFormData {
   name: string;
   email: string;
-  subject: string;
+  company: string;
+  service: string;
   message: string;
+  subject: string;
+  phone?: string;
+  budget?: string;
 }
-
 export interface ContactResponse {
   success: boolean;
-  message?: string;
   error?: string;
+  data?: {
+    success: boolean;
+    message?: string;
+    leadId?: string;
+    qualificationStatus?: string;
+    nextStep?: string;
+  };
 }

@@ -1,44 +1,56 @@
 import axios from "axios";
-import type {
-  ContactFormData,
-  ContactResponse,
-} from "../types/contact";
 import { apiClient } from "../api/client";
+import type { ContactFormData, ContactResponse } from "../types/contact";
 
 export const contactAPI = {
-  sendMessage: async (
-    formData: ContactFormData
-  ): Promise<ContactResponse> => {
+  sendMessage: async (formData: ContactFormData): Promise<ContactResponse> => {
     try {
       const response = await apiClient.post<ContactResponse>(
-        "/api/contact",
-        formData
+        "/api/contact/",
+        {
+          name: formData.name,
+          email: formData.email,
+          phone: formData.phone ?? "",
+          service: formData.service,
+          budget:
+            formData.budget?.trim() === ""
+              ? null
+              : Number(formData.budget),
+          message: formData.message,
+          organization: formData.company,
+          source_page: window.location.pathname,
+        },
+        {
+          headers: {
+            "Idempotency-Key": crypto.randomUUID(),
+          },
+        }
       );
 
       return response.data;
     } catch (error: unknown) {
       if (axios.isAxiosError(error)) {
         if (error.response) {
-          const message =
-            error.response.data?.error ||
-            error.response.data?.message ||
-            `Server error: ${error.response.status}`;
-
-          throw new Error(message);
+          return {
+            success: false,
+            error:
+              error.response.data?.message ??
+              "Unable to send your message. Please try again.",
+          };
         }
 
         if (error.request) {
-          throw new Error(
-            "No response from the server. Please check your connection and try again."
-          );
+          return {
+            success: false,
+            error: "No response from the server. Please try again.",
+          };
         }
-
-        throw new Error(
-          error.message || "Failed to send your message."
-        );
       }
 
-      throw new Error("Something went wrong while sending your message.");
+      return {
+        success: false,
+        error: "Something went wrong while sending your message.",
+      };
     }
   },
 };

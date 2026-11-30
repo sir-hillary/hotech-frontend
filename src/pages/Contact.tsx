@@ -23,6 +23,8 @@ interface ContactFormData {
   service: string;
   message: string;
   subject: string;
+  phone: string;
+  budget: string;
 }
 
 const processSteps = [
@@ -79,6 +81,8 @@ const Contact = () => {
           formData.get("service") ??
           "Website Project Inquiry",
       ).trim(),
+      phone: String(formData.get("phone") ?? "").trim(),
+      budget: String(formData.get("budget") ?? "").trim(),
     };
 
     if (!data.name || !data.email || !data.message) {
@@ -488,6 +492,7 @@ const Contact = () => {
                     <select
                       id="service"
                       name="service"
+                      required
                       defaultValue=""
                       className="
                         w-full px-4 py-3.5 rounded-xl
@@ -510,6 +515,44 @@ const Contact = () => {
                         </option>
                       ))}
                     </select>
+                  </div>
+                  {/* Phone + Budget */}
+
+                  <div className="grid sm:grid-cols-2 gap-5">
+                    <div>
+                      <label
+                        htmlFor="phone"
+                        className="block mb-2 text-sm font-medium text-hotech-text-muted"
+                      >
+                        Phone (optional)
+                      </label>
+                      <input
+                        id="phone"
+                        name="phone"
+                        type="tel"
+                        inputMode="tel"
+                        pattern="^(?:\+?254|0)[17]\d{8}$"
+                        placeholder="07XX XXX XXX"
+                        className="w-full px-4 py-3.5 rounded-xl border border-hotech-border bg-hotech-bg text-hotech-text placeholder:text-hotech-text-subtle outline-none focus:border-hotech-focus focus:ring-2 focus:ring-hotech-focus/15 transition-all duration-300"
+                      />
+                    </div>
+                    <div>
+                      <label
+                        htmlFor="budget"
+                        className="block mb-2 text-sm font-medium text-hotech-text-muted"
+                      >
+                        Budget in KES (optional)
+                      </label>
+                      <input
+                        id="budget"
+                        name="budget"
+                        type="number"
+                        min="0"
+                        step="1000"
+                        placeholder="e.g. 50000"
+                        className="w-full px-4 py-3.5 rounded-xl border border-hotech-border bg-hotech-bg text-hotech-text placeholder:text-hotech-text-subtle outline-none focus:border-hotech-focus focus:ring-2 focus:ring-hotech-focus/15 transition-all duration-300"
+                      />
+                    </div>
                   </div>
 
                   {/* Message */}
@@ -730,7 +773,7 @@ const Contact = () => {
                 <WhatsAppCTA message="Hi Hotech, I'd like to discuss a project. I'm not completely sure what solution I need yet.">
                   Chat on WhatsApp
                 </WhatsAppCTA>
-        
+
                 <Link
                   to="/portfolio"
                   className="
@@ -749,7 +792,6 @@ const Contact = () => {
                   Explore Our Work
                   <ArrowRight className="w-4 h-4" />
                 </Link>
-              
               </div>
 
               <p className="mt-5 text-xs text-hotech-text-subtle">
