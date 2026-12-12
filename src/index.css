@@ -79,6 +79,8 @@
   --color-hotech-text: var(--hotech-text);
   --color-hotech-text-muted: var(--hotech-text-muted);
   --color-hotech-text-subtle: var(--hotech-text-subtle);
+
+  --color-hotech-focus: var(--hotech-focus);
 }
 
 /* =========================================================

@@ -14,7 +14,7 @@ import { brand } from "../data/brand";
 
 const About = () => {
   return (
-    <main className="min-h-screen bg-[var(--hotech-bg)] text-[var(--hotech-text)]">
+    <div className="min-h-screen bg-[var(--hotech-bg)] text-[var(--hotech-text)]">
       {/* =========================================================
           HERO
       ========================================================= */}
@@ -41,7 +41,7 @@ const About = () => {
               absolute -right-40 bottom-0
               h-96 w-96
               rounded-full
-              bg-[var(--hotech-secondary)]/10
+              bg-[var(--hotech-accent-secondary)]/10
               blur-3xl
             "
           />
@@ -95,7 +95,7 @@ const About = () => {
                   block
                   bg-gradient-to-r
                   from-[var(--hotech-accent)]
-                  to-[var(--hotech-secondary)]
+                  to-[var(--hotech-accent-secondary)]
                   bg-clip-text
                   text-transparent
                 "
@@ -204,7 +204,7 @@ const About = () => {
                   absolute right-0 top-0
                   h-32 w-32
                   rounded-full
-                  bg-[var(--hotech-secondary)]/10
+                  bg-[var(--hotech-accent-secondary)]/10
                   blur-3xl
                 "
               />
@@ -213,17 +213,17 @@ const About = () => {
                 className="
                   relative mb-6 flex h-12 w-12 items-center justify-center
                   rounded-xl
-                  border border-[var(--hotech-secondary)]/20
-                  bg-[var(--hotech-secondary)]/10
+                  border border-[var(--hotech-accent-secondary)]/20
+                  bg-[var(--hotech-accent-secondary)]/10
                 "
               >
                 <Lightbulb
-                  className="h-6 w-6 text-[var(--hotech-secondary)]"
+                  className="h-6 w-6 text-[var(--hotech-accent-secondary)]"
                   aria-hidden="true"
                 />
               </div>
 
-              <p className="relative mb-2 text-sm font-semibold uppercase tracking-wider text-[var(--hotech-secondary)]">
+              <p className="relative mb-2 text-sm font-semibold uppercase tracking-wider text-[var(--hotech-accent-secondary)]">
                 Our Philosophy
               </p>
 
@@ -502,7 +502,7 @@ const About = () => {
               bg-gradient-to-r
               from-[var(--hotech-accent)]/5
               via-transparent
-              to-[var(--hotech-secondary)]/5
+              to-[var(--hotech-accent-secondary)]/5
             "
           />
 
@@ -568,7 +568,7 @@ const About = () => {
           </div>
         </motion.div>
       </section>
-    </main>
+    </div>
   );
 };
 

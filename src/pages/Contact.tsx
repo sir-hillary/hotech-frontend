@@ -143,7 +143,7 @@ const Contact = () => {
   };
 
   return (
-    <main className="min-h-screen bg-hotech-bg text-hotech-text overflow-hidden transition-colors duration-300">
+    <div className="min-h-screen bg-hotech-bg text-hotech-text overflow-hidden transition-colors duration-300">
       {/* =========================================================
           HERO
       ========================================================= */}
@@ -820,7 +820,7 @@ const Contact = () => {
           </div>
         </div>
       </section>
-    </main>
+    </div>
   );
 };
 

@@ -77,23 +77,38 @@
 
     <meta
       property="og:url"
-      content="%VITE_SITE_URL%"
+      content="https://hotechstudios.vercel.app/"
     />
 
     <meta
       property="og:image"
-      content="%VITE_SITE_URL%/preview.png"
+      content="https://hotechstudios.vercel.app/favicon-500.png"
+    />
+
+    <meta
+      property="og:image:type"
+      content="image/png"
+    />
+
+    <meta
+      property="og:image:width"
+      content="500"
+    />
+
+    <meta
+      property="og:image:height"
+      content="500"
     />
 
     <meta
       property="og:image:alt"
-      content="Hotech — Web Systems and Digital Solutions"
+      content="Hotech logo"
     />
 
     <!-- Twitter / X -->
     <meta
       name="twitter:card"
-      content="summary_large_image"
+      content="summary"
     />
 
     <meta
@@ -108,14 +123,56 @@
 
     <meta
       name="twitter:image"
-      content="%VITE_SITE_URL%/preview.png"
+      content="https://hotechstudios.vercel.app/favicon-500.png"
+    />
+
+    <meta
+      name="twitter:image:alt"
+      content="Hotech logo"
     />
 
     <!-- Canonical -->
     <link
       rel="canonical"
-      href="%VITE_SITE_URL%/"
+      href="https://hotechstudios.vercel.app/"
     />
+
+    <!-- Structured data: verified organization and website details only -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://hotechstudios.vercel.app/#organization",
+            "name": "Hotech Studio",
+            "alternateName": "Hotech",
+            "url": "https://hotechstudios.vercel.app/",
+            "logo": "https://hotechstudios.vercel.app/favicon-500.png",
+            "email": "h.o.omondi15@gmail.com",
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Nairobi",
+              "addressCountry": "KE"
+            },
+            "sameAs": [
+              "https://www.linkedin.com/in/sirhillary-tech-13827a21b",
+              "https://github.com/sir-hillary",
+              "https://www.facebook.com/profile.php?id=100075875217577"
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://hotechstudios.vercel.app/#website",
+            "name": "Hotech Studio",
+            "url": "https://hotechstudios.vercel.app/",
+            "publisher": {
+              "@id": "https://hotechstudios.vercel.app/#organization"
+            }
+          }
+        ]
+      }
+    </script>
   </head>
 
   <body>

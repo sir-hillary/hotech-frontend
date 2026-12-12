@@ -21,8 +21,11 @@ import LeadsPage from "./features/admin/pages/LeadsPage";
 import LeadDetailsPage from "./features/admin/pages/LeadDetailsPage";
 import SocialLinksSettingsPage from "./features/admin/pages/SocialLinksSettingsPage";
 import GitHubPortfolioPage from "./features/admin/pages/GitHubPortfolioPage";
+import NotFound from "./pages/NotFound";
+import { useRouteMetadata } from "./hooks/useRouteMetadata";
 
 const App = () => {
+  useRouteMetadata();
   const location = useLocation();
   const isAdminRoute = location.pathname.startsWith("/admin");
   const routeState =
@@ -33,16 +36,9 @@ const App = () => {
     ? routeState.backgroundLocation
     : undefined;
 
-  return (
+  const routeContent = (
     <>
-      <header className={isAdminRoute ? "hidden" : undefined}>
-        <Navbar />
-      </header>
-
-      <ScrollToTop />
-
-      <main>
-        <Routes location={backgroundLocation ?? location}>
+      <Routes location={backgroundLocation ?? location}>
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<About />} />
           <Route path="/services" element={<Services />} />
@@ -65,6 +61,7 @@ const App = () => {
             <Route path="settings" element={<SocialLinksSettingsPage />} />
             <Route path="github" element={<GitHubPortfolioPage />} />
           </Route>
+          <Route path="*" element={<NotFound />} />
         </Routes>
         {backgroundLocation && (
           <Routes>
@@ -78,11 +75,37 @@ const App = () => {
             />
           </Routes>
         )}
-      </main>
+    </>
+  );
 
-      <footer className={isAdminRoute ? "hidden" : undefined}>
+  return (
+    <>
+      {!isAdminRoute && (
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-[var(--hotech-surface)] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-[var(--hotech-text)] focus:shadow-lg focus:outline-none focus:ring-2 focus:ring-[var(--hotech-focus)]"
+        >
+          Skip to main content
+        </a>
+      )}
+
+      <div hidden={isAdminRoute}>
+        <Navbar />
+      </div>
+
+      <ScrollToTop />
+
+      {isAdminRoute ? (
+        routeContent
+      ) : (
+        <main id="main-content" tabIndex={-1} className="focus:outline-none">
+          {routeContent}
+        </main>
+      )}
+
+      <div hidden={isAdminRoute}>
         <Footer />
-      </footer>
+      </div>
     </>
   );
 };

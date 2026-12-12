@@ -6,6 +6,7 @@ import { FaWhatsapp } from "react-icons/fa";
 import logo_light from "../../assets/logo_light.png";
 import logo_dark from "../../assets/logo_dark.png";
 import { navItems } from "../../config/navigation";
+import { brand } from "../../data/brand";
 import { createWhatsAppLink } from "../../utils/whatsapp";
 
 const Navbar = () => {
@@ -207,23 +208,25 @@ const Navbar = () => {
 
         <Link
           to="/"
-          aria-label="Hotech home"
+          aria-label={`${brand.name} home`}
           onClick={closeMenu}
           className="
-            group shrink-0 rounded-lg
+            group flex shrink-0 items-center gap-2.5 rounded-lg
             focus:outline-none
             focus-visible:ring-2
             focus-visible:ring-[var(--hotech-focus)]
             focus-visible:ring-offset-2
             focus-visible:ring-offset-[var(--hotech-bg)]
+            sm:gap-3
           "
         >
           <img
             src={currentLogo}
-            alt="Hotech"
+            alt=""
+            aria-hidden="true"
             className="
     h-[3.55rem]
-    w-[5.75rem]
+    w-[4.25rem]
     object-cover
     object-center
     transition-all
@@ -233,6 +236,9 @@ const Navbar = () => {
     sm:w-[6.5rem]
   "
           />
+          <span className="whitespace-nowrap text-sm font-semibold tracking-tight text-[var(--hotech-text)] sm:text-base">
+            {brand.name}
+          </span>
         </Link>
 
         {/* ==================================================
@@ -336,7 +342,7 @@ const Navbar = () => {
                           h-px
                           bg-gradient-to-r
                           from-[var(--hotech-accent)]
-                          via-[var(--hotech-secondary)]
+                          via-[var(--hotech-accent-secondary)]
                           to-transparent
                           opacity-50
                         "
@@ -629,23 +635,29 @@ const Navbar = () => {
             <Link
               to="/"
               onClick={closeMenu}
-              aria-label="Hotech home"
+              aria-label={`${brand.name} home`}
               className="
-                rounded-lg
+                flex items-center gap-2.5 rounded-lg
                 focus:outline-none
                 focus-visible:ring-2
                 focus-visible:ring-[var(--hotech-focus)]
+                sm:gap-3
               "
             >
               <img
                 src={currentLogo}
-                alt="Hotech"
+                alt=""
+                aria-hidden="true"
                 className="
-                  h-[3.55rem] w-[5.75rem]
+                  h-[3.55rem] w-[4.25rem]
                   object-cover object-center
                   transition-all duration-200
+                  sm:h-16 sm:w-[6.5rem]
                 "
               />
+              <span className="whitespace-nowrap text-sm font-semibold tracking-tight text-[var(--hotech-text)] sm:text-base">
+                {brand.name}
+              </span>
             </Link>
 
             <button
