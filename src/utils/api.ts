@@ -3,7 +3,10 @@ import { apiClient } from "../api/client";
 import type { ContactFormData, ContactResponse } from "../types/contact";
 
 export const contactAPI = {
-  sendMessage: async (formData: ContactFormData): Promise<ContactResponse> => {
+  sendMessage: async (
+    formData: ContactFormData,
+    idempotencyKey: string,
+  ): Promise<ContactResponse> => {
     try {
       const response = await apiClient.post<ContactResponse>(
         "/api/contact/",
@@ -22,7 +25,7 @@ export const contactAPI = {
         },
         {
           headers: {
-            "Idempotency-Key": crypto.randomUUID(),
+            "Idempotency-Key": idempotencyKey,
           },
         }
       );
@@ -42,7 +45,8 @@ export const contactAPI = {
         if (error.request) {
           return {
             success: false,
-            error: "No response from the server. Please try again.",
+            error:
+              "We could not confirm whether your message was received. If you retry, keep the form unchanged and do not reload the page.",
           };
         }
       }

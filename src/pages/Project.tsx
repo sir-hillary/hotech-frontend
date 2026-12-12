@@ -9,14 +9,70 @@ import {
   Clock3,
   Code2,
 } from "lucide-react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 
 import { projects } from "../data/projects";
 import WhatsAppCTA from "../components/common/whatsappCTA";
+import { getPublicPortfolioProjects } from "../features/githubPortfolio/services/githubPortfolioApi";
+import type { PublicPortfolioProject } from "../features/githubPortfolio/types";
 
 const Projects = () => {
-  const featuredProjects = projects.filter((project) => project.featured);
-  const otherProjects = projects.filter((project) => !project.featured);
+  const [portfolio, setPortfolio] = useState<PublicPortfolioProject[] | null>(
+    null,
+  );
+  const [loadingPortfolio, setLoadingPortfolio] = useState(true);
+  const [portfolioError, setPortfolioError] = useState<string | null>(null);
+  const [retryVersion, setRetryVersion] = useState(0);
+  const usingStaticFallback = portfolio === null;
+  const featuredProjects = usingStaticFallback
+    ? projects.filter((project) => project.featured)
+    : portfolio.filter((project) => project.featured);
+  const otherProjects = usingStaticFallback
+    ? projects.filter((project) => !project.featured)
+    : portfolio.filter((project) => !project.featured);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    setLoadingPortfolio(true);
+    setPortfolioError(null);
+
+    const loadPortfolio = async () => {
+      const firstPage = await getPublicPortfolioProjects(
+        1,
+        100,
+        controller.signal,
+      );
+      const liveProjects = [...firstPage.projects];
+      for (let page = 2; page <= firstPage.pagination.totalPages; page += 1) {
+        const nextPage = await getPublicPortfolioProjects(
+          page,
+          100,
+          controller.signal,
+        );
+        liveProjects.push(...nextPage.projects);
+      }
+      return liveProjects;
+    };
+
+    void loadPortfolio()
+      .then((liveProjects) => setPortfolio(liveProjects))
+      .catch((error: unknown) => {
+        if (!controller.signal.aborted) {
+          setPortfolio(null);
+          setPortfolioError(
+            error instanceof Error
+              ? error.message
+              : "The live portfolio could not be loaded.",
+          );
+        }
+      })
+      .finally(() => {
+        if (!controller.signal.aborted) setLoadingPortfolio(false);
+      });
+
+    return () => controller.abort();
+  }, [retryVersion]);
 
   return (
     <main className="min-h-screen bg-hotech-bg text-hotech-text overflow-hidden">
@@ -86,6 +142,51 @@ const Projects = () => {
         </div>
       </section>
 
+      {usingStaticFallback && (
+        <section
+          aria-live="polite"
+          className="mx-4 -mt-7 mb-10 rounded-xl border border-hotech-border bg-hotech-surface/80 px-5 py-4 sm:mx-6 lg:mx-auto lg:max-w-7xl"
+        >
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <p
+                role={portfolioError ? "alert" : "status"}
+                className="text-sm font-semibold text-hotech-text"
+              >
+                {portfolioError
+                  ? "Live portfolio unavailable"
+                  : loadingPortfolio
+                    ? "Loading the curated portfolio"
+                    : "Showing the existing portfolio"}
+              </p>
+              <p className="mt-1 text-sm leading-relaxed text-hotech-text-muted">
+                {portfolioError
+                  ? `${portfolioError} The existing projects are shown as a temporary fallback.`
+                  : "The existing projects remain visible while the curated portfolio is loading."}
+              </p>
+            </div>
+            {portfolioError && (
+              <button
+                type="button"
+                onClick={() => setRetryVersion((version) => version + 1)}
+                className="shrink-0 rounded-lg border border-hotech-border px-4 py-2 text-sm font-medium text-hotech-text transition hover:border-hotech-accent/40 hover:text-hotech-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-hotech-accent"
+              >
+                Retry
+              </button>
+            )}
+          </div>
+        </section>
+      )}
+
+      {!usingStaticFallback && portfolio.length === 0 && (
+        <section className="mx-4 mb-14 rounded-2xl border border-hotech-border bg-hotech-surface/50 px-6 py-12 text-center sm:mx-6 lg:mx-auto lg:max-w-7xl">
+          <h2 className="text-xl font-semibold">More work is on the way.</h2>
+          <p className="mt-2 text-sm text-hotech-text-muted">
+            There are no published portfolio projects at the moment.
+          </p>
+        </section>
+      )}
+
       {/* =========================================================
           FEATURED PROJECTS
       ========================================================= */}
@@ -110,13 +211,26 @@ const Projects = () => {
             </div>
 
             <div className="grid lg:grid-cols-2 gap-6">
-              {featuredProjects.map((project, index) => (
-                <FeaturedProjectCard
-                  key={project.id}
-                  project={project}
-                  index={index}
-                />
-              ))}
+              {portfolio === null
+                ? projects
+                    .filter((project) => project.featured)
+                    .map((project, index) => (
+                  <FeaturedProjectCard
+                    key={project.id}
+                    project={project}
+                    index={index}
+                  />
+                    ))
+                : portfolio
+                    .filter((project) => project.featured)
+                    .map((project, index) => (
+                      <CuratedProjectCard
+                        key={project.id}
+                        project={project}
+                        index={index}
+                        featured
+                      />
+                    ))}
             </div>
           </div>
         </section>
@@ -151,9 +265,25 @@ const Projects = () => {
             </div>
 
             <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-6">
-              {otherProjects.map((project, index) => (
-                <ProjectCard key={project.id} project={project} index={index} />
-              ))}
+              {portfolio === null
+                ? projects
+                    .filter((project) => !project.featured)
+                    .map((project, index) => (
+                      <ProjectCard
+                        key={project.id}
+                        project={project}
+                        index={index}
+                      />
+                    ))
+                : portfolio
+                    .filter((project) => !project.featured)
+                    .map((project, index) => (
+                      <CuratedProjectCard
+                        key={project.id}
+                        project={project}
+                        index={index}
+                      />
+                    ))}
             </div>
           </div>
         </section>
@@ -330,6 +460,121 @@ const Projects = () => {
         </div>
       </section>
     </main>
+  );
+};
+
+const normalizeRepositoryUrl = (value: string): string =>
+  value.trim().replace(/\.git$/i, "").replace(/\/+$/, "").toLowerCase();
+
+const getExistingPortfolioImage = (
+  project: PublicPortfolioProject,
+): string | undefined => {
+  const normalizedUrl = normalizeRepositoryUrl(project.repositoryUrl);
+  return projects.find(
+    (existing) =>
+      existing.repositoryUrl &&
+      normalizeRepositoryUrl(existing.repositoryUrl) === normalizedUrl,
+  )?.image;
+};
+
+const CuratedProjectCard = ({
+  project,
+  index,
+  featured = false,
+}: {
+  project: PublicPortfolioProject;
+  index: number;
+  featured?: boolean;
+}) => {
+  const image = project.imageUrl || getExistingPortfolioImage(project);
+  const technologies = [...new Set([...project.techStack, ...project.topics])];
+
+  return (
+    <motion.article
+      initial={{ opacity: 0, y: featured ? 25 : 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.55, delay: index * 0.06 }}
+      className={`group overflow-hidden rounded-2xl border border-hotech-border bg-hotech-surface transition-all duration-300 hover:border-hotech-accent/40 ${
+        featured ? "lg:rounded-3xl" : ""
+      }`}
+    >
+      {image ? (
+        <div className="relative aspect-[16/9] overflow-hidden bg-hotech-surface-elevated">
+          <img
+            src={image}
+            alt=""
+            aria-hidden="true"
+            loading="lazy"
+            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+          />
+          {project.category && (
+            <span className="absolute left-4 top-4 rounded-full border border-white/10 bg-black/60 px-3 py-1.5 text-xs font-medium text-white backdrop-blur-md">
+              {project.category}
+            </span>
+          )}
+        </div>
+      ) : (
+        <div className="flex aspect-[16/9] items-center justify-center bg-gradient-to-br from-hotech-accent/10 via-hotech-surface to-hotech-surface-elevated">
+          <Layers3 aria-hidden="true" className="h-10 w-10 text-hotech-accent/60" />
+        </div>
+      )}
+      <div className={featured ? "p-6 lg:p-7" : "p-5"}>
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <h3 className={featured ? "text-xl font-bold lg:text-2xl" : "text-lg font-semibold"}>
+            {project.title}
+          </h3>
+          {project.featured && (
+            <span className="rounded-full border border-hotech-accent/20 bg-hotech-accent/10 px-2.5 py-1 text-[11px] font-medium text-hotech-accent">
+              Featured
+            </span>
+          )}
+        </div>
+        {project.description && (
+          <p className="mt-3 text-sm leading-relaxed text-hotech-text-muted">
+            {project.description}
+          </p>
+        )}
+        {technologies.length > 0 && (
+          <div className="mt-5 flex flex-wrap gap-2">
+            {technologies.map((technology) => (
+              <span
+                key={technology}
+                className="rounded-lg border border-hotech-border bg-hotech-bg px-2.5 py-1 text-xs text-hotech-text-muted"
+              >
+                {technology}
+              </span>
+            ))}
+          </div>
+        )}
+        {(project.demoUrl || project.repositoryUrl) && (
+          <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-hotech-border pt-5">
+            {project.demoUrl && (
+              <a
+                href={project.demoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-10 items-center gap-2 rounded-xl bg-hotech-accent px-4 py-2.5 text-sm font-semibold text-white transition hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-hotech-accent"
+              >
+                <ExternalLink aria-hidden="true" className="h-4 w-4" />
+                Live Demo
+              </a>
+            )}
+            {project.repositoryUrl && (
+              <a
+                href={project.repositoryUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-hotech-border bg-hotech-surface px-4 py-2.5 text-sm font-medium text-hotech-text transition hover:border-hotech-accent/40 hover:text-hotech-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-hotech-accent"
+              >
+                <Github aria-hidden="true" className="h-4 w-4" />
+                Source
+              </a>
+            )}
+          </div>
+        )}
+      </div>
+    </motion.article>
   );
 };
 

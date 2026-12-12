@@ -8,8 +8,8 @@ import {
   type ReactNode,
 } from "react";
 
-import { apiClient } from "../api/client";
-import { getApiErrorMessage } from "../api/apiError";
+import { apiClient } from "../../../api/client";
+import { getApiErrorMessage } from "../../../api/apiError";
 
 interface AdminUser {
   email: string;

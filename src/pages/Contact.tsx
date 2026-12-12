@@ -12,9 +12,11 @@ import { Link } from "react-router-dom";
 
 import { contactAPI } from "../utils/api";
 import { brand } from "../data/brand";
-import { contactInfo, socialLinks } from "../config/contact";
+import { contactInfo } from "../config/contact";
 import { services } from "../data/services";
 import WhatsAppCTA from "../components/common/whatsappCTA";
+import { useSocialLinks } from "../hooks/useSocialLinks";
+import SocialLinkIcon from "../components/common/SocialLinkIcon";
 
 interface ContactFormData {
   name: string;
@@ -55,7 +57,9 @@ const processSteps = [
 ];
 
 const Contact = () => {
+  const socialLinks = useSocialLinks("contact");
   const formRef = useRef<HTMLFormElement>(null);
+  const submissionRef = useRef<{ payload: string; key: string } | null>(null);
 
   const [loading, setLoading] = useState(false);
   const [done, setDone] = useState(false);
@@ -100,12 +104,21 @@ const Contact = () => {
     }
 
     try {
-      const result = await contactAPI.sendMessage(data);
+      const payload = JSON.stringify(data);
+      if (submissionRef.current?.payload !== payload) {
+        submissionRef.current = { payload, key: crypto.randomUUID() };
+      }
+
+      const result = await contactAPI.sendMessage(
+        data,
+        submissionRef.current.key,
+      );
 
       if (!result.success) {
         throw new Error(result.error || "Unable to send your message.");
       }
 
+      submissionRef.current = null;
       setDone(true);
       formRef.current?.reset();
 
@@ -299,10 +312,10 @@ const Contact = () => {
                   </p>
 
                   <div className="flex flex-wrap gap-3">
-                    {socialLinks.map((social, index) => (
+                    {socialLinks.map((social) => (
                       <motion.a
-                        key={index}
-                        href={social.href}
+                        key={social.id}
+                        href={social.url}
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label={social.label}
@@ -317,7 +330,13 @@ const Contact = () => {
                           transition-all duration-300
                         "
                       >
-                        <social.icon
+                        <SocialLinkIcon
+                          {...(social.iconKey
+                            ? { iconKey: social.iconKey }
+                            : {})}
+                          {...(social.fallbackIcon
+                            ? { fallbackIcon: social.fallbackIcon }
+                            : {})}
                           className="
                             w-5 h-5
                             text-hotech-text-subtle

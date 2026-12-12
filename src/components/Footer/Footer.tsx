@@ -7,12 +7,15 @@ import logoDark from "../../assets/logo_dark.png";
 
 import { brand } from "../../data/brand";
 import { services } from "../../data/services";
-import { contactConfig, socialLinks } from "../../config/contact";
+import { contactConfig } from "../../config/contact";
 import { createWhatsAppLink } from "../../utils/whatsapp";
 import { FaWhatsapp } from "react-icons/fa6";
+import { useSocialLinks } from "../../hooks/useSocialLinks";
+import SocialLinkIcon from "../common/SocialLinkIcon";
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
+  const socialLinks = useSocialLinks("footer");
 
   // =========================================================
   // THEME STATE
@@ -122,12 +125,13 @@ const Footer = () => {
 
                 <img
                   src={isDarkTheme ? logoDark : logoLight}
-                  alt={brand.name}
+                  alt="Hotech"
                   className="
                     block
-                    h-9
-                    w-auto
-                    object-contain
+                    h-[4.5rem]
+                    w-[7.3rem]
+                    object-cover
+                    object-center
                     transition-transform
                     duration-300
                     hover:scale-[1.03]
@@ -184,13 +188,10 @@ const Footer = () => {
 
               {socialLinks.length > 0 && (
                 <div className="mt-7 flex items-center gap-2">
-                  {socialLinks.map((social) => {
-                    const Icon = social.icon;
-
-                    return (
+                  {socialLinks.map((social) => (
                       <a
-                        key={social.label}
-                        href={social.href}
+                        key={social.id}
+                        href={social.url}
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label={social.label}
@@ -211,17 +212,21 @@ const Footer = () => {
                           focus-visible:ring-[var(--hotech-focus)]
                         "
                       >
-                        <Icon
+                        <SocialLinkIcon
+                          {...(social.iconKey
+                            ? { iconKey: social.iconKey }
+                            : {})}
+                          {...(social.fallbackIcon
+                            ? { fallbackIcon: social.fallbackIcon }
+                            : {})}
                           size={17}
-                          aria-hidden="true"
                           className="
                             transition-transform duration-200
                             group-hover:scale-105
                           "
                         />
                       </a>
-                    );
-                  })}
+                    ))}
                 </div>
               )}
             </div>

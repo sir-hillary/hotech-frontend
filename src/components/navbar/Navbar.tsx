@@ -222,14 +222,15 @@ const Navbar = () => {
             src={currentLogo}
             alt="Hotech"
             className="
-    h-9
-    w-auto
-    max-w-[150px]
-    object-contain
+    h-[3.55rem]
+    w-[5.75rem]
+    object-cover
+    object-center
     transition-all
     duration-300
     group-hover:scale-[1.04]
-    sm:h-10
+    sm:h-16
+    sm:w-[6.5rem]
   "
           />
         </Link>
@@ -640,8 +641,8 @@ const Navbar = () => {
                 src={currentLogo}
                 alt="Hotech"
                 className="
-                  h-7 w-auto max-w-[150px]
-                  object-contain
+                  h-[3.55rem] w-[5.75rem]
+                  object-cover object-center
                   transition-all duration-200
                 "
               />

@@ -1,16 +1,36 @@
-import { useEffect } from "react";
-import { useLocation } from "react-router-dom";
+import { useEffect, useRef } from "react";
+import { useLocation, type Location } from "react-router-dom";
 
 const ScrollToTop = () => {
-  const { pathname } = useLocation();
+  const location = useLocation();
+  const previousLocationRef = useRef<Location | null>(null);
 
   useEffect(() => {
-    window.scrollTo({
-      top: 0,
-      left: 0,
-      behavior: "smooth",
-    });
-  }, [pathname]);
+    const previousLocation = previousLocationRef.current;
+    const previousState =
+      typeof previousLocation?.state === "object" &&
+      previousLocation.state !== null
+        ? (previousLocation.state as Record<string, unknown>)
+        : {};
+    const backgroundLocation = location.state as
+      | { backgroundLocation?: unknown }
+      | null;
+    const returnedToBackground =
+      typeof previousState.backgroundLocation === "object" &&
+      previousState.backgroundLocation !== null &&
+      "key" in previousState.backgroundLocation &&
+      previousState.backgroundLocation.key === location.key;
+
+    if (!backgroundLocation?.backgroundLocation && !returnedToBackground) {
+      window.scrollTo({
+        top: 0,
+        left: 0,
+        behavior: "smooth",
+      });
+    }
+
+    previousLocationRef.current = location;
+  }, [location]);
 
   return null;
 };
