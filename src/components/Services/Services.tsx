@@ -56,7 +56,7 @@ const Services = () => {
   ];
 
   return (
-    <main className="min-h-screen bg-[var(--hotech-bg)] text-[var(--hotech-text)]">
+    <div className="min-h-screen bg-[var(--hotech-bg)] text-[var(--hotech-text)]">
       {/* =========================================================
           PAGE HERO
       ========================================================= */}
@@ -128,7 +128,7 @@ const Services = () => {
               sm:leading-8
             "
           >
-            Hotech Studio builds practical digital systems that replace manual
+            Hotech Studios builds practical digital systems that replace manual
             and repetitive workflows with simpler, more reliable ways of
             working.
           </motion.p>
@@ -568,7 +568,7 @@ const Services = () => {
           </div>
         </motion.div>
       </section>
-    </main>
+    </div>
   );
 };
 

@@ -75,7 +75,7 @@ const Projects = () => {
   }, [retryVersion]);
 
   return (
-    <main className="min-h-screen bg-hotech-bg text-hotech-text overflow-hidden">
+    <div className="min-h-screen bg-hotech-bg text-hotech-text overflow-hidden">
       {/* =========================================================
           HERO
       ========================================================= */}
@@ -459,7 +459,7 @@ const Projects = () => {
           </div>
         </div>
       </section>
-    </main>
+    </div>
   );
 };
 
