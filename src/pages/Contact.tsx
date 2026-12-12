@@ -1,33 +1,20 @@
-import { useRef, useState, type FormEvent } from "react";
+import { useState } from "react";
 import { motion } from "framer-motion";
 import {
   ArrowRight,
-  CheckCircle2,
   Clock3,
   MessageSquare,
-  Send,
   Sparkles,
 } from "lucide-react";
 import { Link } from "react-router-dom";
 
-import { contactAPI } from "../utils/api";
 import { brand } from "../data/brand";
 import { contactInfo } from "../config/contact";
-import { services } from "../data/services";
+import ClassicContactForm from "../components/Contact/ClassicContactForm";
+import ConversationalForm from "../components/Contact/ConversationalForm";
 import WhatsAppCTA from "../components/common/whatsappCTA";
 import { useSocialLinks } from "../hooks/useSocialLinks";
 import SocialLinkIcon from "../components/common/SocialLinkIcon";
-
-interface ContactFormData {
-  name: string;
-  email: string;
-  company: string;
-  service: string;
-  message: string;
-  subject: string;
-  phone: string;
-  budget: string;
-}
 
 const processSteps = [
   {
@@ -56,92 +43,12 @@ const processSteps = [
   },
 ];
 
+type ContactFormMode = "conversational" | "classic";
+
 const Contact = () => {
   const socialLinks = useSocialLinks("contact");
-  const formRef = useRef<HTMLFormElement>(null);
-  const submissionRef = useRef<{ payload: string; key: string } | null>(null);
-
-  const [loading, setLoading] = useState(false);
-  const [done, setDone] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-
-  const sendEmail = async (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-
-    setLoading(true);
-    setError(null);
-    setDone(false);
-
-    const formData = new FormData(event.currentTarget);
-
-    const data: ContactFormData = {
-      name: String(formData.get("name") ?? "").trim(),
-      email: String(formData.get("email") ?? "").trim(),
-      company: String(formData.get("company") ?? "").trim(),
-      service: String(formData.get("service") ?? "").trim(),
-      message: String(formData.get("message") ?? "").trim(),
-      subject: String(
-        formData.get("subject") ??
-          formData.get("service") ??
-          "Website Project Inquiry",
-      ).trim(),
-      phone: String(formData.get("phone") ?? "").trim(),
-      budget: String(formData.get("budget") ?? "").trim(),
-    };
-
-    if (!data.name || !data.email || !data.message) {
-      setError("Please fill in your name, email address and message.");
-      setLoading(false);
-      return;
-    }
-
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-    if (!emailRegex.test(data.email)) {
-      setError("Please enter a valid email address.");
-      setLoading(false);
-      return;
-    }
-
-    try {
-      const payload = JSON.stringify(data);
-      if (submissionRef.current?.payload !== payload) {
-        submissionRef.current = { payload, key: crypto.randomUUID() };
-      }
-
-      const result = await contactAPI.sendMessage(
-        data,
-        submissionRef.current.key,
-      );
-
-      if (!result.success) {
-        throw new Error(result.error || "Unable to send your message.");
-      }
-
-      submissionRef.current = null;
-      setDone(true);
-      formRef.current?.reset();
-
-      setTimeout(() => {
-        setDone(false);
-      }, 6000);
-    } catch (err) {
-      console.error("Contact form submission failed:", err);
-
-      setError(
-        err instanceof Error
-          ? err.message
-          : "Something went wrong. Please try again.",
-      );
-
-      setTimeout(() => {
-        setError(null);
-      }, 7000);
-    } finally {
-      setLoading(false);
-    }
-  };
-
+  const [formMode, setFormMode] =
+    useState<ContactFormMode>("conversational");
   return (
     <div className="min-h-screen bg-hotech-bg text-hotech-text overflow-hidden transition-colors duration-300">
       {/* =========================================================
@@ -379,314 +286,54 @@ const Contact = () => {
             {/* =====================================================
                 FORM
             ===================================================== */}
-            <motion.div
-              initial={{ opacity: 0, x: 30 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.7, delay: 0.1 }}
-              className="lg:col-span-3"
-            >
-              <div
-                className="
-                  p-6 sm:p-8 lg:p-10
-                  rounded-3xl
-                  border border-hotech-border
-                  bg-hotech-surface
-                  shadow-sm
-                  transition-colors duration-300
-                "
-              >
-                <div className="mb-8">
-                  <p className="text-sm font-medium text-hotech-accent mb-2">
-                    START A PROJECT
-                  </p>
-
-                  <h2 className="text-2xl lg:text-3xl font-bold text-hotech-text">
-                    Tell us what you are trying to solve.
-                  </h2>
-
-                  <p className="mt-3 text-hotech-text-muted leading-relaxed">
-                    You don't need a technical specification. Tell us what is
-                    happening today, what you would like to improve, and we'll
-                    help you work out the next step.
-                  </p>
-                </div>
-
-                <form ref={formRef} onSubmit={sendEmail} className="space-y-6">
-                  {/* Name + Email */}
-                  <div className="grid sm:grid-cols-2 gap-5">
-                    <div>
-                      <label
-                        htmlFor="name"
-                        className="block mb-2 text-sm font-medium text-hotech-text-muted"
-                      >
-                        Your name *
-                      </label>
-
-                      <input
-                        id="name"
-                        name="name"
-                        type="text"
-                        required
-                        placeholder="John Doe"
-                        className="
-                          w-full px-4 py-3.5 rounded-xl
-                          border border-hotech-border
-                          bg-hotech-bg
-                          text-hotech-text
-                          placeholder:text-hotech-text-subtle
-                          outline-none
-                          focus:border-hotech-focus
-                          focus:ring-2 focus:ring-hotech-focus/15
-                          transition-all duration-300
-                        "
-                      />
-                    </div>
-
-                    <div>
-                      <label
-                        htmlFor="email"
-                        className="block mb-2 text-sm font-medium text-hotech-text-muted"
-                      >
-                        Email address *
-                      </label>
-
-                      <input
-                        id="email"
-                        name="email"
-                        type="email"
-                        required
-                        placeholder="you@company.com"
-                        className="
-                          w-full px-4 py-3.5 rounded-xl
-                          border border-hotech-border
-                          bg-hotech-bg
-                          text-hotech-text
-                          placeholder:text-hotech-text-subtle
-                          outline-none
-                          focus:border-hotech-focus
-                          focus:ring-2 focus:ring-hotech-focus/15
-                          transition-all duration-300
-                        "
-                      />
-                    </div>
-                  </div>
-
-                  {/* Company */}
-                  <div>
-                    <label
-                      htmlFor="company"
-                      className="block mb-2 text-sm font-medium text-hotech-text-muted"
-                    >
-                      Business / organization
-                    </label>
-
-                    <input
-                      id="company"
-                      name="company"
-                      type="text"
-                      placeholder="Your business, school, organization, or name"
-                      className="
-                        w-full px-4 py-3.5 rounded-xl
-                        border border-hotech-border
-                        bg-hotech-bg
-                        text-hotech-text
-                        placeholder:text-hotech-text-subtle
-                        outline-none
-                        focus:border-hotech-focus
-                        focus:ring-2 focus:ring-hotech-focus/15
-                        transition-all duration-300
-                      "
-                    />
-                  </div>
-
-                  {/* Service */}
-                  <div>
-                    <label
-                      htmlFor="service"
-                      className="block mb-2 text-sm font-medium text-hotech-text-muted"
-                    >
-                      What can we help with?
-                    </label>
-
-                    <select
-                      id="service"
-                      name="service"
-                      required
-                      defaultValue=""
-                      className="
-                        w-full px-4 py-3.5 rounded-xl
-                        border border-hotech-border
-                        bg-hotech-bg
-                        text-hotech-text
-                        outline-none
-                        focus:border-hotech-focus
-                        focus:ring-2 focus:ring-hotech-focus/15
-                        transition-all duration-300
-                      "
-                    >
-                      <option value="" disabled>
-                        Select an area
-                      </option>
-
-                      {services.map((service) => (
-                        <option key={service.id} value={service.id}>
-                          {service.title}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-                  {/* Phone + Budget */}
-
-                  <div className="grid sm:grid-cols-2 gap-5">
-                    <div>
-                      <label
-                        htmlFor="phone"
-                        className="block mb-2 text-sm font-medium text-hotech-text-muted"
-                      >
-                        Phone (optional)
-                      </label>
-                      <input
-                        id="phone"
-                        name="phone"
-                        type="tel"
-                        inputMode="tel"
-                        pattern="^(?:\+?254|0)[17]\d{8}$"
-                        placeholder="07XX XXX XXX"
-                        className="w-full px-4 py-3.5 rounded-xl border border-hotech-border bg-hotech-bg text-hotech-text placeholder:text-hotech-text-subtle outline-none focus:border-hotech-focus focus:ring-2 focus:ring-hotech-focus/15 transition-all duration-300"
-                      />
-                    </div>
-                    <div>
-                      <label
-                        htmlFor="budget"
-                        className="block mb-2 text-sm font-medium text-hotech-text-muted"
-                      >
-                        Budget in KES (optional)
-                      </label>
-                      <input
-                        id="budget"
-                        name="budget"
-                        type="number"
-                        min="0"
-                        step="1000"
-                        placeholder="e.g. 50000"
-                        className="w-full px-4 py-3.5 rounded-xl border border-hotech-border bg-hotech-bg text-hotech-text placeholder:text-hotech-text-subtle outline-none focus:border-hotech-focus focus:ring-2 focus:ring-hotech-focus/15 transition-all duration-300"
-                      />
-                    </div>
-                  </div>
-
-                  {/* Message */}
-                  <div>
-                    <label
-                      htmlFor="message"
-                      className="block mb-2 text-sm font-medium text-hotech-text-muted"
-                    >
-                      What are you trying to solve? *
-                    </label>
-
-                    <textarea
-                      id="message"
-                      name="message"
-                      rows={7}
-                      required
-                      placeholder="Tell us what you're currently doing, what is slowing you down, or what you'd like to build..."
-                      className="
-                        w-full px-4 py-3.5 rounded-xl
-                        border border-hotech-border
-                        bg-hotech-bg
-                        text-hotech-text
-                        placeholder:text-hotech-text-subtle
-                        resize-none
-                        outline-none
-                        focus:border-hotech-focus
-                        focus:ring-2 focus:ring-hotech-focus/15
-                        transition-all duration-300
-                      "
-                    />
-                  </div>
-
-                  {/* Error */}
-                  {error && (
-                    <motion.div
-                      initial={{ opacity: 0, y: 10 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      className="
-                        p-4 rounded-xl
-                        border border-red-500/20
-                        bg-red-500/10
-                        text-sm text-red-500
-                      "
-                    >
-                      {error}
-                    </motion.div>
-                  )}
-
-                  {/* Success */}
-                  {done && (
-                    <motion.div
-                      initial={{ opacity: 0, y: 10 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      className="
-                        flex items-start gap-3
-                        p-4 rounded-xl
-                        border border-emerald-500/20
-                        bg-emerald-500/10
-                      "
-                    >
-                      <CheckCircle2 className="w-5 h-5 text-emerald-500 flex-shrink-0" />
-
-                      <div>
-                        <p className="font-medium text-emerald-500">
-                          Message received.
-                        </p>
-
-                        <p className="text-sm text-hotech-text-muted mt-1">
-                          We will review your inquiry and get back to you.
-                        </p>
-                      </div>
-                    </motion.div>
-                  )}
-
-                  {/* Submit */}
-                  <motion.button
-                    type="submit"
-                    disabled={loading}
-                    whileHover={{ scale: loading ? 1 : 1.01 }}
-                    whileTap={{ scale: loading ? 1 : 0.99 }}
-                    className="
-                      w-full
-                      flex items-center justify-center gap-3
-                      px-6 py-4
-                      rounded-xl
-                      bg-hotech-accent
-                      text-white
-                      font-semibold
-                      hover:brightness-95
-                      disabled:opacity-60
-                      disabled:cursor-not-allowed
-                      transition-all duration-300
-                      hover:shadow-lg
-                      hover:shadow-hotech-accent/20
-                    "
+            <div className="lg:col-span-3">
+              <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+                <p className="text-sm text-hotech-text-muted">
+                  {formMode === "conversational"
+                    ? "Prefer a traditional form?"
+                    : "Prefer guided questions?"}
+                </p>
+                <div
+                  role="group"
+                  aria-label="Contact form style"
+                  className="inline-flex rounded-full border border-hotech-border bg-hotech-surface p-1"
+                >
+                  <button
+                    type="button"
+                    aria-pressed={formMode === "conversational"}
+                    onClick={() => setFormMode("conversational")}
+                    className={`inline-flex min-h-11 items-center rounded-full px-4 py-2 text-sm font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--hotech-focus)] ${
+                      formMode === "conversational"
+                        ? "bg-[var(--hotech-accent)] text-[#0b0f17]"
+                        : "text-[var(--hotech-text-muted)] hover:text-[var(--hotech-text)]"
+                    }`}
                   >
-                    {loading ? (
-                      <>
-                        <span className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" />
-                        Sending...
-                      </>
-                    ) : (
-                      <>
-                        Send Inquiry
-                        <Send className="w-4 h-4" />
-                      </>
-                    )}
-                  </motion.button>
-
-                  <p className="text-xs text-center text-hotech-text-subtle">
-                    Your information is only used to respond to your inquiry.
-                  </p>
-                </form>
+                    Guided
+                  </button>
+                  <button
+                    type="button"
+                    aria-pressed={formMode === "classic"}
+                    onClick={() => setFormMode("classic")}
+                    className={`inline-flex min-h-11 items-center rounded-full px-4 py-2 text-sm font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--hotech-focus)] ${
+                      formMode === "classic"
+                        ? "bg-[var(--hotech-accent)] text-[#0b0f17]"
+                        : "text-[var(--hotech-text-muted)] hover:text-[var(--hotech-text)]"
+                    }`}
+                  >
+                    Classic
+                  </button>
+                </div>
               </div>
-            </motion.div>
+
+              {/* Both forms stay mounted so switching modes preserves
+                  each form's unfinished answers and submission state. */}
+              <div hidden={formMode === "classic"}>
+                <ConversationalForm />
+              </div>
+              <div hidden={formMode === "conversational"}>
+                <ClassicContactForm />
+              </div>
+            </div>
           </div>
         </div>
       </section>
