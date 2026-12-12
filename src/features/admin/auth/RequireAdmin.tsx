@@ -1,6 +1,6 @@
 import { Link, Navigate, useLocation } from "react-router-dom";
 
-import { useAdminAuth } from "./AdminAuthContext";
+import { useAdminAuth } from "./adminAuthContext";
 
 const RequireAdmin = ({ children }: { children: React.ReactNode }) => {
   const { status, error, refreshSession } = useAdminAuth();

@@ -10,7 +10,7 @@ import {
 } from "lucide-react";
 import { Navigate, useLocation, useNavigate } from "react-router-dom";
 
-import { useAdminAuth } from "../auth/AdminAuthContext";
+import { useAdminAuth } from "../auth/adminAuthContext";
 import hotechLogo from "../../../assets/logo_dark.png";
 
 interface LoginRouteState {

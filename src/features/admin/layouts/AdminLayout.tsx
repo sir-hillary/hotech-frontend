@@ -2,7 +2,7 @@ import { useState, type ReactNode } from "react";
 import { LogOut } from "lucide-react";
 import { useLocation, useNavigate } from "react-router-dom";
 
-import { useAdminAuth } from "../auth/AdminAuthContext";
+import { useAdminAuth } from "../auth/adminAuthContext";
 import AdminDock from "../components/navigation/AdminDock";
 import hotechLogo from "../../../assets/logo_dark.png";
 

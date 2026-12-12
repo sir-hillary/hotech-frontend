@@ -1,8 +1,6 @@
 import axios from "axios";
 import {
-  createContext,
   useCallback,
-  useContext,
   useEffect,
   useState,
   type ReactNode,
@@ -10,10 +8,11 @@ import {
 
 import { apiClient } from "../../../api/client";
 import { getApiErrorMessage } from "../../../api/apiError";
-
-interface AdminUser {
-  email: string;
-}
+import {
+  AdminAuthContext,
+  type AdminAuthStatus,
+  type AdminUser,
+} from "./adminAuthContext";
 
 interface AdminAuthResponse {
   success?: boolean;
@@ -22,25 +21,6 @@ interface AdminAuthResponse {
   };
   message?: string;
 }
-
-type AdminAuthStatus =
-  | "checking"
-  | "authenticated"
-  | "unauthenticated"
-  | "error";
-
-interface AdminAuthContextValue {
-  admin: AdminUser | null;
-  status: AdminAuthStatus;
-  error: string | null;
-  login: (email: string, password: string) => Promise<void>;
-  logout: () => Promise<void>;
-  refreshSession: () => Promise<void>;
-}
-
-const AdminAuthContext = createContext<AdminAuthContextValue | undefined>(
-  undefined,
-);
 
 const parseAdminResponse = (
   response: AdminAuthResponse,
@@ -186,14 +166,4 @@ export const AdminAuthProvider = ({
       {children}
     </AdminAuthContext.Provider>
   );
-};
-
-export const useAdminAuth = (): AdminAuthContextValue => {
-  const context = useContext(AdminAuthContext);
-
-  if (!context) {
-    throw new Error("useAdminAuth must be used within AdminAuthProvider.");
-  }
-
-  return context;
 };
