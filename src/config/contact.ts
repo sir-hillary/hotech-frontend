@@ -50,11 +50,13 @@ export const contactInfo: ContactItem[] = [
   },
 ];
 
+export const companyLinkedIn = "https://www.linkedin.com/company/hotechstudios-254/";
+
 export const socialLinks: SocialLink[] = [
   {
     icon: FaLinkedin,
     label: "LinkedIn",
-    href: "https://www.linkedin.com/in/sirhillary-tech-13827a21b",
+    href: companyLinkedIn,
   },
   {
     icon: FaGithub,
