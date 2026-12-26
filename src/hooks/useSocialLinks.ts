@@ -32,17 +32,29 @@ export const useSocialLinks = (
     void getSocialLinksByPlacement(placement, controller.signal)
       .then(({ data }) => {
         if (data.length > 0) {
-          setLinks(
-            data.map((link) => ({
-              id: link.id,
-              label: link.label,
-              // Older API records can override the static link with a retired profile.
-              url: /^https?:\/\/(?:www\.)?linkedin\.com\/in\/sirhillary-tech-13827a21b\/?(?:[?#].*)?$/i.test(link.url)
-                ? companyLinkedIn
-                : link.url,
-              iconKey: link.icon_key,
-            })),
+          const views: SocialLinkView[] = data.map((link) => ({
+            id: link.id,
+            label: link.label,
+            url: link.url,
+            iconKey: link.icon_key,
+          }));
+
+          // Production settings can omit LinkedIn or reference a retired profile.
+          const linkedIn = data.findIndex(
+            (link) => link.platform.toLowerCase() === "linkedin" ||
+              /^(?:https?:)?\/\/(?:[a-z]+\.)?linkedin\.com\//i.test(link.url),
           );
+          if (linkedIn === -1) {
+            views.push({
+              id: "company-linkedin",
+              label: "Hotech Studios on LinkedIn",
+              url: companyLinkedIn,
+              iconKey: "linkedin",
+            });
+          } else if (views[linkedIn]) {
+            views[linkedIn].url = companyLinkedIn;
+          }
+          setLinks(views);
         }
       })
       .catch(() => {
