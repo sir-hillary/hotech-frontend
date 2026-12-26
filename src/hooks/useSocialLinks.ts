@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import type { IconType } from "react-icons";
 
-import { socialLinks as fallbackSocialLinks } from "../config/contact";
+import { companyLinkedIn, socialLinks as fallbackSocialLinks } from "../config/contact";
 import { getSocialLinksByPlacement } from "../services/socialLinksService";
 import type { SocialLinkPlacement } from "../types/socialLinks";
 
@@ -36,7 +36,10 @@ export const useSocialLinks = (
             data.map((link) => ({
               id: link.id,
               label: link.label,
-              url: link.url,
+              // Older API records can override the static link with a retired profile.
+              url: /^https?:\/\/(?:www\.)?linkedin\.com\/in\/sirhillary-tech-13827a21b\/?(?:[?#].*)?$/i.test(link.url)
+                ? companyLinkedIn
+                : link.url,
               iconKey: link.icon_key,
             })),
           );
