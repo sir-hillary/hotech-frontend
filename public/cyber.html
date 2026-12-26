@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en-KE"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hotech Cyber | Online cyber café services in Kenya</title>
+<link rel="icon" href="/cyber-assets/favicon.png">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6fa;color:#101827;font:16px/1.5 system-ui}main,section{width:min(1080px,91%);margin:auto}header{background:radial-gradient(ellipse at 85% 130%,#004580,transparent 55%),#0b101a;color:white;padding:18px 0 46px}nav,article,footer{display:flex;align-items:center;justify-content:space-between;gap:16px}nav img{width:174px}a,button{font:inherit;font-weight:650;cursor:pointer;text-decoration:none;border:0;border-radius:30px;color:inherit}nav a{border:1px solid #526070;padding:9px 16px;font-size:14px}h1{font-size:clamp(44px,7vw,80px);letter-spacing:-.055em;line-height:1.02;margin:16px 0}small{display:block;color:#33dcff;letter-spacing:2px;font-weight:bold;margin-top:54px}span{color:#26d6ff}header p{max-width:570px;color:#d3deec;font-size:18px}.cta{background:#27dcff;color:#061726;padding:13px 22px;display:inline-block;margin:8px 0}section{padding:32px 0}h2{letter-spacing:-1px;font-size:30px;margin:0 0 12px}button{padding:9px 15px;background:white;margin:0 6px 8px 0;font-size:15px}button[aria-pressed=true]{background:#102342;color:white}#menu{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}article{background:white;padding:22px;border:1px solid #e2e7ef;border-radius:16px}article p,details p{color:#485874;font-size:15px;margin:6px 0}article a{color:#0056cb;white-space:nowrap;font-size:14px}article a:hover,footer a:hover{text-decoration:underline}strong{display:block;font-size:18px}details{padding:16px 0;border-bottom:1px solid #d2dbe8}summary{cursor:pointer;font-weight:650}footer{flex-wrap:wrap;padding:25px 0}footer a{color:#0056cb}@media(max-width:800px){#menu{grid-template-columns:1fr}article{padding:16px;gap:8px}nav img{width:144px}}
+</style>
+<header><main><nav><img src="/cyber-assets/logo.png" alt="Hotech Studios"><a href="https://wa.me/254726436088">WhatsApp ↗</a></nav>
+<small>HOTECH CYBER &nbsp; / &nbsp; KENYA</small>
+<h1>Online cyber café.<br><span>Help from home.</span></h1>
+<p>Get a CV ready for your next application, find your way through a government portal or bring your family together with an event website.</p>
+<a class="cta" href="#services">See services &amp; prices ↓</a>
+</main></header>
+<section id="services"><h2>What do you need?</h2>
+<div id="tabs"></div><div id="menu"></div>
+<p>Prices are starting fees in KSh. Tap a price to request a WhatsApp quote. Pay official fees directly to the provider. Hotech Studios is an independent business.</p>
+<details open><summary>How orders work</summary><p>Send the service and deadline only. We confirm scope, price, delivery time and M-PESA details in writing before payment. For writing and websites, we agree on a deposit and send a preview before final payment. One revision is included. Hosting and domains are quoted separately.</p></details>
+<details><summary>Who handles my application?</summary><p>You sign in, enter personal details, check and submit on your own device. We guide you through public instructions. You can use official portals directly without paying Hotech. We cannot issue certificates, prepare tax returns or guarantee approval.</p></details>
+<details><summary>Privacy, cancellations and support</summary><p>Never send passwords, PINs, identity documents or verification codes. WhatsApp handles your messages. Hotech uses your details to quote, deliver and support orders. Agree on a private transfer method before sending files. We delete working copies within 7 days of completion, keep required transaction records and host approved content for the agreed period. Contact us below for access, correction or deletion.</p><p>Cancel before work starts for a full refund. After work begins, we itemise completed work and refund the unused balance. If we cannot deliver, we refund undelivered work. This does not limit your legal rights.</p></details>
+<footer>Hotech Studios · Nairobi, Kenya <a href="https://wa.me/254726436088">+254 726 436 088 ↗</a></footer></section>
+<script>
+const groups={
+'Quick tasks':[['PDF clean-up',100,'Merge, compress or split one file up to 10 pages.'],['Typing',100,'Per clear page up to 300 words, delivered in Word.'],['Data entry',500,'Up to 50 rows and five columns from one clear source.'],['Photo resizing',100,'Resize one photo for an online form.']],
+'Applications':[['eCitizen guidance',250,'Checklist and walkthrough for one service.'],['KCPE / KCSE records',300,'KNEC QMIS guidance for certification or confirmation of results.'],['NTSA assistance',300,'Find the right service and walk through one application.'],['HELB information',0,'Free directions to official student funding channels.'],['KRA returns',0,'Free self-filing links and directions to licensed tax agents.']],
+'Writing':[['CV refresh',600,'Edit an existing two-page CV. PDF and editable copy.'],['Job application pack',1200,'New CV and cover letter tailored to one role.'],['Proposal writing',2500,'Up to three pages from your brief and budget.'],['Eulogy writing',1000,'A personal tribute up to 600 words from family memories.']],
+'Websites':[['Family event website',4500,'One page with programme, directions and WhatsApp RSVP.'],['Business landing page',7500,'Up to five sections with services and a WhatsApp enquiry link.'],['Business website',18000,'Up to four pages with mobile layout and contact links.']]
+};
+const tabs=document.querySelector('#tabs'),menu=document.querySelector('#menu');
+function show(k){
+for(const b of tabs.children)b.setAttribute('aria-pressed',b.textContent===k);
+menu.replaceChildren();
+for(const [name,fee,scope] of k==='All'?Object.values(groups).flat():groups[k]){
+const card=document.createElement('article');
+const msg='Hi Hotech Cyber, I need '+name+'. '+(fee?'Please confirm the price and earliest delivery. My deadline is ':'Please send the official links.');
+card.innerHTML='<div><strong>'+name+'</strong><p>'+scope+'</p></div><a aria-label="WhatsApp about '+name+'" href="https://wa.me/254726436088?text='+encodeURIComponent(msg)+'">'+(fee?'KSh '+fee.toLocaleString('en-US'):'Free')+' ↗</a>';
+menu.append(card)}}
+for(const k of ['All',...Object.keys(groups)]){const b=document.createElement('button');b.textContent=k;b.onclick=()=>show(k);tabs.append(b)}show('All')
+</script></html>

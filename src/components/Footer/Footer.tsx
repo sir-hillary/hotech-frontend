@@ -47,6 +47,7 @@ const Footer = () => {
   const companyLinks = [
     { name: "About", path: "/about" },
     { name: "Services", path: "/services" },
+    { name: "Online Cyber Café", path: "/cyber" },
     { name: "Portfolio", path: "/portfolio" },
     { name: "Contact", path: "/contact" },
   ];
@@ -250,6 +251,7 @@ const Footer = () => {
                 <li key={link.path}>
                   <Link
                     to={link.path}
+                    reloadDocument={link.path === "/cyber"}
                     className="
                       group inline-flex
                       items-center gap-2
