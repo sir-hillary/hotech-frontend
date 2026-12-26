@@ -3,8 +3,6 @@ import { ChevronDown, ArrowUpRight, Menu, Moon, Sun, X } from "lucide-react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { FaWhatsapp } from "react-icons/fa";
 
-import logo_light from "../../assets/logo_light.png";
-import logo_dark from "../../assets/logo_dark.png";
 import { navItems } from "../../config/navigation";
 import { brand } from "../../data/brand";
 import { createWhatsAppLink } from "../../utils/whatsapp";
@@ -31,13 +29,7 @@ const Navbar = () => {
     return window.matchMedia("(prefers-color-scheme: dark)").matches;
   });
 
-  /*
-   * Theme-aware logo
-   *
-   * Dark mode  → light logo
-   * Light mode → dark logo
-   */
-  const currentLogo = isDark ? logo_dark : logo_light;
+  const currentLogo = isDark ? "/brand/dark/header.svg" : "/brand/light/header.svg";
 
   /* -------------------------------------------------------
      Scroll state
@@ -77,8 +69,27 @@ const Navbar = () => {
 
     root.classList.toggle("dark", isDark);
 
-    localStorage.setItem("hotech-theme", isDark ? "dark" : "light");
+    const icons = document.querySelectorAll<HTMLLinkElement>("link[data-theme-icon]");
+    const theme = isDark ? "dark" : "light";
+    icons.forEach((icon) => {
+      icon.href = icon.href.replace(/\/brand\/(dark|light)\//, `/brand/${theme}/`);
+    });
+    return () => {
+      icons.forEach((icon) => {
+        icon.href = icon.href.replace("/brand/light/", "/brand/dark/");
+      });
+    };
   }, [isDark]);
+
+  useEffect(() => {
+    const system = window.matchMedia("(prefers-color-scheme: dark)");
+    const followSystem = (event: MediaQueryListEvent) => {
+      const saved = localStorage.getItem("hotech-theme");
+      if (saved !== "light" && saved !== "dark") setIsDark(event.matches);
+    };
+    system.addEventListener("change", followSystem);
+    return () => system.removeEventListener("change", followSystem);
+  }, []);
 
   /* -------------------------------------------------------
      Keyboard / outside click handling
@@ -140,7 +151,8 @@ const Navbar = () => {
   ------------------------------------------------------- */
 
   const toggleTheme = () => {
-    setIsDark((previous) => !previous);
+    localStorage.setItem("hotech-theme", isDark ? "light" : "dark");
+    setIsDark(!isDark);
   };
 
   const closeMenu = () => {
@@ -224,19 +236,9 @@ const Navbar = () => {
             src={currentLogo}
             alt=""
             aria-hidden="true"
-            className="
-    h-[3.55rem]
-    w-[4.25rem]
-    object-cover
-    object-center
-    transition-all
-    duration-300
-    group-hover:scale-[1.04]
-    sm:h-16
-    sm:w-[6.5rem]
-  "
+            className="h-9 w-36 object-contain transition-transform group-hover:scale-[1.04] sm:h-11 sm:w-44"
           />
-          <span className="whitespace-nowrap text-sm font-semibold tracking-tight text-[var(--hotech-text)] sm:text-base">
+          <span className="sr-only">
             {brand.name}
           </span>
         </Link>
@@ -648,14 +650,9 @@ const Navbar = () => {
                 src={currentLogo}
                 alt=""
                 aria-hidden="true"
-                className="
-                  h-[3.55rem] w-[4.25rem]
-                  object-cover object-center
-                  transition-all duration-200
-                  sm:h-16 sm:w-[6.5rem]
-                "
+                className="h-9 w-36 object-contain transition-transform group-hover:scale-[1.04] sm:h-11 sm:w-44"
               />
-              <span className="whitespace-nowrap text-sm font-semibold tracking-tight text-[var(--hotech-text)] sm:text-base">
+              <span className="sr-only">
                 {brand.name}
               </span>
             </Link>

@@ -11,7 +11,6 @@ import {
 import { Navigate, useLocation, useNavigate } from "react-router-dom";
 
 import { useAdminAuth } from "../auth/adminAuthContext";
-import hotechLogo from "../../../assets/logo_dark.png";
 
 interface LoginRouteState {
   from?: unknown;
@@ -94,9 +93,9 @@ const AdminLogin = () => {
       <div className="w-full max-w-6xl">
         <div className="mb-9 flex items-center justify-between sm:mb-12">
           <img
-            src={hotechLogo}
+            src="/brand/dark/header.svg"
             alt="Hotech"
-            className="h-[3.75rem] w-24 object-cover object-center sm:h-[4.375rem] sm:w-28"
+            className="h-10 w-40 object-contain sm:h-12 sm:w-48"
           />
           <div className="hidden items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-2 text-xs font-medium text-slate-300 sm:inline-flex">
             <span className="relative flex h-2 w-2">

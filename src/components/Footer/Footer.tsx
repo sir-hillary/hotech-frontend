@@ -2,8 +2,6 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowUpRight, Mail, MapPin } from "lucide-react";
 
-import logoLight from "../../assets/logo_light.png";
-import logoDark from "../../assets/logo_dark.png";
 
 import { brand } from "../../data/brand";
 import { services } from "../../data/services";
@@ -124,13 +122,13 @@ const Footer = () => {
                 ================================================== */}
 
                 <img
-                  src={isDarkTheme ? logoDark : logoLight}
+                  src={isDarkTheme ? "/brand/dark/header.svg" : "/brand/light/header.svg"}
                   alt="Hotech"
                   className="
                     block
-                    h-[4.5rem]
-                    w-[7.3rem]
-                    object-cover
+                    h-12
+                    w-48
+                    object-contain
                     object-center
                     transition-transform
                     duration-300
