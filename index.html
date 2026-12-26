@@ -39,10 +39,27 @@
       media="(prefers-color-scheme: light)"
     />
 
-    <!-- Dark defaults for admin. Public pages follow the active theme. -->
-    <link rel="icon" type="image/png" sizes="48x48" href="/brand/dark/favicon.png" data-theme-icon />
-    <link rel="icon" type="image/svg+xml" sizes="any" href="/brand/dark/favicon.svg" data-theme-icon />
-    <link rel="apple-touch-icon" sizes="180x180" href="/brand/dark/favicon-180.png" data-theme-icon />
+    <!-- Assign only the active favicon URLs before the application loads. -->
+    <link rel="icon" type="image/png" sizes="48x48" data-theme-icon="favicon.png" />
+    <link rel="icon" type="image/svg+xml" sizes="any" data-theme-icon="favicon.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" data-theme-icon="favicon-180.png" />
+    <script>
+      (() => {
+        let theme = "dark";
+        if (!location.pathname.startsWith("/admin")) {
+          theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+          try {
+            const saved = localStorage.getItem("hotech-theme");
+            if (saved === "dark" || saved === "light") theme = saved;
+          } catch {
+            // Keep the system preference when storage is unavailable.
+          }
+        }
+        document.querySelectorAll("link[data-theme-icon]").forEach((icon) => {
+          icon.href = "/brand/" + theme + "/" + icon.dataset.themeIcon;
+        });
+      })();
+    </script>
 
     <!-- Open Graph -->
     <meta
