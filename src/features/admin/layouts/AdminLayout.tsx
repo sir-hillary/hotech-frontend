@@ -4,7 +4,6 @@ import { useLocation, useNavigate } from "react-router-dom";
 
 import { useAdminAuth } from "../auth/adminAuthContext";
 import AdminDock from "../components/navigation/AdminDock";
-import hotechLogo from "../../../assets/logo_dark.png";
 
 const AdminLayout = ({ children }: { children: ReactNode }) => {
   const { admin, logout } = useAdminAuth();
@@ -54,9 +53,9 @@ const AdminLayout = ({ children }: { children: ReactNode }) => {
           <div className="mx-auto flex min-h-[76px] max-w-7xl items-center justify-between gap-4 px-4 sm:px-7 lg:px-10">
             <div className="flex min-w-0 items-center gap-4 sm:gap-6">
               <img
-                src={hotechLogo}
+                src="/brand/dark/favicon.svg"
                 alt="Hotech"
-                className="h-16 w-[6.5rem] object-cover object-center"
+                className="size-12 object-contain"
               />
               <span
                 aria-hidden="true"
