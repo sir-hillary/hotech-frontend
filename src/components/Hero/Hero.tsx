@@ -1,8 +1,7 @@
-import { motion, useReducedMotion } from "framer-motion";
+import Globe from "../Globe/Globe";
 import {
   ArrowRight,
   ArrowUpRight,
-  CheckCircle2,
   Code2,
   Layers3,
   Zap,
@@ -13,7 +12,6 @@ import { brand } from "../../data/brand";
 import WhatsAppCTA from "../../components/common/whatsappCTA";
 
 const Hero = () => {
-  const shouldReduceMotion = useReducedMotion();
   const capabilities = [
     { icon: Code2, label: "Custom Web Systems" },
     { icon: Zap, label: "Workflow Automation" },
@@ -36,9 +34,9 @@ const Hero = () => {
       </div>
 
       <div className="relative z-10 mx-auto max-w-7xl px-4 pb-14 pt-28 sm:px-6 sm:pb-20 sm:pt-32 lg:px-8 lg:pb-24 lg:pt-36">
-        <div className="grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
-          <div className="max-w-3xl">
-            <div className="mb-6 inline-flex max-w-full items-center gap-2.5 rounded-full border border-[var(--hotech-border)] bg-[var(--hotech-surface)]/70 px-3.5 py-2 text-xs font-semibold tracking-wide text-[var(--hotech-text-muted)] shadow-sm backdrop-blur-md">
+        <div className="grid items-center gap-0 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
+          <div className="contents max-w-3xl lg:block">
+            <div className="mb-4 justify-self-start lg:mb-6 inline-flex max-w-full items-center gap-2.5 rounded-full border border-[var(--hotech-border)] bg-[var(--hotech-surface)]/70 px-3.5 py-2 text-xs font-semibold tracking-wide text-[var(--hotech-text-muted)] shadow-sm backdrop-blur-md">
               <span
                 aria-hidden="true"
                 className="h-2 w-2 shrink-0 rounded-full bg-[var(--hotech-accent)]"
@@ -56,16 +54,16 @@ const Hero = () => {
               </span>
             </h1>
 
-            <p className="mt-7 max-w-2xl text-base leading-7 text-[var(--hotech-text-muted)] sm:text-lg sm:leading-8">
+            <p className="mt-3 lg:mt-7 max-w-2xl text-base leading-7 text-[var(--hotech-text-muted)] sm:text-lg sm:leading-8">
               {brand.positioning}
             </p>
 
-            <p className="mt-3 text-sm font-medium leading-6 text-[var(--hotech-text-muted)] sm:text-base">
+            <p className="hidden lg:block mt-3 text-sm font-medium leading-6 text-[var(--hotech-text-muted)] sm:text-base">
               For startups, small and medium-sized businesses, schools, and
               other organizations.
             </p>
 
-            <div className="mt-7 flex flex-wrap gap-x-5 gap-y-3">
+            <div className="order-1 mt-4 lg:mt-7 flex flex-wrap gap-x-5 gap-y-3">
               {capabilities.map((item) => {
                 const Icon = item.icon;
 
@@ -84,7 +82,7 @@ const Hero = () => {
               })}
             </div>
 
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+            <div className="mt-5 lg:mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
               <Link
                 to="/contact"
                 className="group inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[var(--hotech-accent)] px-6 py-3.5 text-sm font-semibold text-[#0b0f17] shadow-lg shadow-[var(--hotech-accent)]/20 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-[var(--hotech-accent)]/30 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--hotech-focus)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--hotech-bg)] sm:w-auto"
@@ -117,55 +115,12 @@ const Hero = () => {
               </div>
             </div>
 
-            <p className="mt-7 max-w-xl border-l-2 border-[var(--hotech-accent)]/40 pl-4 text-sm italic leading-6 text-[var(--hotech-text-muted)]">
+            <p className="order-2 mt-7 max-w-xl border-l-2 border-[var(--hotech-accent)]/40 pl-4 text-sm italic leading-6 text-[var(--hotech-text-muted)]">
               {brand.belief}
             </p>
           </div>
 
-          <motion.div
-            initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4 }}
-            className="relative mx-auto w-full max-w-xl lg:ml-auto"
-          >
-            <div
-              aria-hidden="true"
-              className="absolute inset-10 rounded-[2rem] bg-[var(--hotech-accent)]/15 blur-3xl"
-            />
-
-            <div className="relative rounded-[2rem] border border-[var(--hotech-border)] bg-[var(--hotech-surface)]/75 p-5 shadow-2xl shadow-black/10 backdrop-blur-xl sm:p-7">
-              <div className="flex flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:gap-2">
-                <div className="flex min-h-20 flex-1 items-center justify-center rounded-xl border border-[var(--hotech-border)] bg-[var(--hotech-bg)]/60 px-3 py-4 text-center text-sm font-semibold text-[var(--hotech-text)]">
-                  Everyday work
-                </div>
-
-                <ArrowRight
-                  aria-hidden="true"
-                  className="mx-auto h-4 w-4 rotate-90 text-[var(--hotech-accent)] sm:rotate-0"
-                />
-
-                <div className="flex min-h-20 flex-1 items-center justify-center rounded-xl border border-[var(--hotech-accent)]/30 bg-[var(--hotech-accent)]/10 px-3 py-4 text-center text-sm font-semibold text-[var(--hotech-text)]">
-                  Practical digital systems
-                </div>
-
-                <ArrowRight
-                  aria-hidden="true"
-                  className="mx-auto h-4 w-4 rotate-90 text-[var(--hotech-accent-secondary)] sm:rotate-0"
-                />
-
-                <div className="flex min-h-20 flex-1 items-center justify-center rounded-xl border border-[var(--hotech-border)] bg-[var(--hotech-bg)]/60 px-3 py-4 text-center text-sm font-semibold text-[var(--hotech-text)]">
-                  Simpler operations
-                </div>
-              </div>
-              <div className="mt-5 flex items-center justify-center gap-2 text-xs font-medium text-[var(--hotech-text-muted)]">
-                <CheckCircle2
-                  aria-hidden="true"
-                  className="h-4 w-4 text-[var(--hotech-accent)]"
-                />
-                Practical solutions shaped around real needs
-              </div>
-            </div>
-          </motion.div>
+          <Globe />
         </div>
       </div>
     </section>
