@@ -4,6 +4,7 @@ import { ArrowUpRight, Pencil, Plus, Star, X } from "lucide-react";
 import { apiClient } from "../../../api/client";
 import { getApiErrorMessage } from "../../../api/apiError";
 import ProjectCover from "../../../components/portfolio/ProjectCover";
+import CoverPicker, { type CoverChange } from "./CoverPicker";
 import "./studioProjects.css";
 
 interface Entry {
@@ -15,6 +16,7 @@ interface Entry {
   techStack: string[];
   demoUrl: string | null;
   repositoryUrl: string | null;
+  coverId?: string | null;
   imageUrl: string | null;
   featured: boolean;
   published: boolean;
@@ -87,19 +89,24 @@ export default function StudioProjects() {
     setNotice("");
     window.scrollTo({ top: 0 });
   }
-  async function save(p: Entry) {
+  async function save(p: Entry, coverUpload?: string | null) {
     if (busy) return;
     setBusy(true);
     setProblem("");
     setNotice("");
     const { id, revision, ...body } = p;
+    delete body.coverId;
+    const payload = { ...body, coverUpload };
     try {
       const { data } = id
         ? await apiClient.patch<{ project: Entry }>(
             endpoint + "/" + encodeURIComponent(id),
-            { ...body, revision },
+            { ...payload, revision },
+            { timeout: 60000 },
           )
-        : await apiClient.post<{ project: Entry }>(endpoint, body);
+        : await apiClient.post<{ project: Entry }>(endpoint, payload, {
+            timeout: 60000,
+          });
       setEntries((current) =>
         [...current.filter((row) => row.id !== id), data.project].sort(compare),
       );
@@ -250,24 +257,29 @@ function Editor({
   entry: Entry;
   busy: boolean;
   problem: string;
-  save: (p: Entry) => void;
+  save: (p: Entry, coverUpload?: string | null) => void;
   cancel: () => void;
 }) {
   const [p, set] = useState(entry);
   const [stack, setStack] = useState(p.techStack.join(", "));
-  const [broken, setBroken] = useState("");
+  const [cover, setCover] = useState<CoverChange>(undefined);
+  const [processing, setProcessing] = useState(false);
   const submit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    save({
-      ...p,
-      techStack: stack
-        .split(",")
-        .map((t) => t.trim())
-        .filter(Boolean),
-    });
+    if (processing) return;
+    save(
+      {
+        ...p,
+        techStack: stack
+          .split(",")
+          .map((t) => t.trim())
+          .filter(Boolean),
+      },
+      cover === null ? null : cover?.preview.split(",")[1],
+    );
   };
   const field = (
-    key: "title" | "category" | "imageUrl" | "demoUrl" | "repositoryUrl",
+    key: "title" | "category" | "demoUrl" | "repositoryUrl",
     label: string,
   ) => {
     const url = key.endsWith("Url");
@@ -316,7 +328,6 @@ function Editor({
             Technologies, separated by commas
             <input value={stack} onChange={(e) => setStack(e.target.value)} />
           </label>
-          {field("imageUrl", "Cover image URL (optional)")}
           {field("demoUrl", "Live demo URL (optional)")}
           {field("repositoryUrl", "Public GitHub repository (optional)")}
         </fieldset>
@@ -324,32 +335,23 @@ function Editor({
           <small>LIVE PREVIEW</small>
           <div className="preview">
             <ProjectCover
-              project={{
-                ...p,
-                imageUrl: p.imageUrl?.startsWith("https://")
-                  ? p.imageUrl
-                  : null,
-              }}
+              project={
+                cover === undefined
+                  ? p
+                  : { ...p, coverId: null, imageUrl: cover?.preview ?? null }
+              }
             />
             <h3>{p.title || "Project name"}</h3>
             <p>{p.description}</p>
           </div>
-          {p.imageUrl?.startsWith("https://") && (
-            <img
-              className="hidden"
-              referrerPolicy="no-referrer"
-              src={p.imageUrl}
-              alt=""
-              onError={() => setBroken(p.imageUrl || "")}
-              onLoad={() => setBroken("")}
-            />
-          )}
-          {broken && broken === p.imageUrl && (
-            <p role="alert">
-              Image unavailable. Check the link or clear it to use the default
-              cover.
-            </p>
-          )}
+          <CoverPicker
+            change={cover}
+            custom={!!(p.coverId || p.imageUrl)}
+            onChange={setCover}
+            processing={processing}
+            setProcessing={setProcessing}
+            busy={busy}
+          />
           <label>
             Display position · lowest first
             <input
@@ -383,10 +385,7 @@ function Editor({
             Published on website
           </label>
           {problem && <p role="alert">{problem}</p>}
-          <button
-            className="primary"
-            disabled={busy || (!!broken && broken === p.imageUrl)}
-          >
+          <button className="primary" disabled={busy || processing}>
             {busy
               ? "Saving…"
               : p.published
