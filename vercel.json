@@ -1,7 +1,13 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "trailingSlash": false,
+  "headers": [
+    { "source": "/api/admin/:path*", "headers": [{ "key": "Cache-Control", "value": "private, no-store" }] },
+    { "source": "/api/crm/:path*", "headers": [{ "key": "Cache-Control", "value": "private, no-store" }] }
+  ],
   "rewrites": [
+    { "source": "/api/admin/:path*", "destination": "https://hotech-backend.onrender.com/api/admin/:path*" },
+    { "source": "/api/crm/:path*", "destination": "https://hotech-backend.onrender.com/api/crm/:path*" },
     { "source": "/cyber", "destination": "/cyber.html" },
     { "source": "/about", "destination": "/index.html" },
     { "source": "/services", "destination": "/index.html" },
