@@ -25,7 +25,7 @@ const Projects = () => {
   const [loadingPortfolio, setLoadingPortfolio] = useState(true);
   const [portfolioError, setPortfolioError] = useState<string | null>(null);
   const [retryVersion, setRetryVersion] = useState(0);
-  const usingStaticFallback = portfolio === null;
+  const showPortfolioStatus = loadingPortfolio || portfolioError !== null;
   const [query, setQuery] = useState("");
   const words = query.trim().toLowerCase().split(/\s+/);
   const matches = (project: Pick<PublicPortfolioProject, "title" | "description" | "category" | "techStack">) => {
@@ -33,7 +33,8 @@ const Projects = () => {
     return words.every(word => text.includes(word));
   };
   const staticProjects = projects.filter(matches);
-  const liveProjects = portfolio?.filter(matches) ?? null;
+  // Choose the source before filtering so a search with no matches stays empty.
+  const liveProjects = portfolio?.length ? portfolio.filter(matches) : null;
   const selected = liveProjects ?? staticProjects;
   const featuredProjects = selected.filter(project => project.featured);
   const otherProjects = selected.filter(project => !project.featured);
@@ -156,7 +157,7 @@ const Projects = () => {
         </div>
       </section>
 
-      {usingStaticFallback && (
+      {showPortfolioStatus && (
         <section
           aria-live="polite"
           className="mx-4 -mt-7 mb-10 rounded-xl border border-hotech-border bg-hotech-surface/80 px-5 py-4 sm:mx-6 lg:mx-auto lg:max-w-7xl"
@@ -179,15 +180,6 @@ const Projects = () => {
               </button>
             )}
           </div>
-        </section>
-      )}
-
-      {!usingStaticFallback && portfolio.length === 0 && (
-        <section className="mx-4 mb-14 rounded-2xl border border-hotech-border bg-hotech-surface/50 px-6 py-12 text-center sm:mx-6 lg:mx-auto lg:max-w-7xl">
-          <h2 className="text-xl font-semibold">More work is on the way.</h2>
-          <p className="mt-2 text-sm text-hotech-text-muted">
-            There are no published portfolio projects at the moment.
-          </p>
         </section>
       )}
 
