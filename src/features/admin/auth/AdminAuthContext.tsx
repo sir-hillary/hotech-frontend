@@ -109,7 +109,21 @@ export const AdminAuthProvider = ({
       throw new Error(response.message || "Unable to sign in.");
     }
 
-    setAdmin(authenticatedAdmin);
+    // A successful login response alone does not prove the browser kept the cookie.
+    const session = await apiClient
+      .get<AdminAuthResponse>("/api/admin/auth/session")
+      .catch((error: unknown) => {
+        if (axios.isAxiosError(error) && error.response?.status === 401) {
+          throw new Error("Your browser did not retain the session. Allow cookies for this site and try again.");
+        }
+        throw new Error("Unable to confirm your session. Please try again.");
+      });
+    const confirmed = parseAdminResponse(session.data);
+    if (!confirmed || confirmed.email !== authenticatedAdmin.email) {
+      throw new Error("Unable to confirm your session. Please try again.");
+    }
+
+    setAdmin(confirmed);
     setError(null);
     setStatus("authenticated");
   }, []);

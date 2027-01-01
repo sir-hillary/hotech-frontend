@@ -11,3 +11,13 @@ export const apiClient = axios.create({
     "Content-Type": "application/json",
   },
 });
+
+// Keep the HttpOnly session first-party via the production Vercel rewrites.
+if (import.meta.env.PROD) {
+  apiClient.interceptors.request.use((config) => {
+    if (/^\/api\/(admin|crm)\//.test(config.url ?? "")) {
+      config.baseURL = window.location.origin;
+    }
+    return config;
+  });
+}
