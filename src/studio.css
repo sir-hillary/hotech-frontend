@@ -332,52 +332,16 @@ footer h2 {
   border: 1px solid var(--line);
   background: var(--panel);
 }
-.work-media {
-  display: grid;
-  place-items: center;
-  min-width: 0;
-  padding: 9%;
-  background: linear-gradient(130deg, #34468e, #7c71d2 54%, #c7c8ff);
-}
-.work-media[data-project="meditrack"] {
-  background: linear-gradient(125deg, #093359, #1699ba, #8debf5);
-}
-.work-media[data-project="smartblog"] {
-  background: linear-gradient(125deg, #351c61, #c96651, #ffd4a5);
-}
-.browser-frame {
-  width: 100%;
-  overflow: hidden;
-  border: 1px solid #ffffff92;
-  border-radius: 13px;
-  background: #eff3fb;
-  box-shadow: 0 25px 46px -16px #07132e88;
-  animation: appear 0.45s ease;
-}
-.browser-frame > div {
-  padding: 9px 13px;
-  display: flex;
-  gap: 5px;
-}
-.browser-frame b {
-  background: #a9b5c9;
-  border-radius: 50%;
-  width: 6px;
-  height: 6px;
-}
-.browser-frame img {
-  width: 100%;
-  aspect-ratio: 1.72;
-  object-fit: cover;
-  object-position: top;
-}
 @keyframes appear {
   from {
     opacity: 0.25;
     transform: translateY(8px);
   }
 }
+#selected-work { scroll-margin-top: 80px; }
 .work-panel {
+  min-width: 0;
+  overflow-wrap: anywhere;
   padding: clamp(24px, 3.5vw, 54px);
   display: flex;
   flex-direction: column;
@@ -639,9 +603,7 @@ footer h2 {
   .work-head .plain-link {
     margin-top: 8px;
   }
-  .work-media {
-    padding: 7%;
-  }
+
   .work-panel {
     gap: 14px;
   }

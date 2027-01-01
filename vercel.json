@@ -12,6 +12,7 @@
     { "source": "/admin/leads", "destination": "/index.html" },
     { "source": "/admin/leads/:leadId", "destination": "/index.html" },
     { "source": "/admin/settings", "destination": "/index.html" },
+    { "source": "/admin/projects", "destination": "/index.html" },
     { "source": "/admin/github", "destination": "/index.html" }
   ]
 }

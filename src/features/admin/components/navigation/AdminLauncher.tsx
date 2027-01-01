@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import {
   Bot,
-  CheckSquare,
+  PanelsTopLeft,
   Github,
   LayoutDashboard,
   Search,
@@ -19,12 +19,12 @@ const navigationItems = [
   { label: "Overview", to: "/admin", icon: LayoutDashboard, enabled: true },
   { label: "Leads", to: "/admin/leads", icon: UsersRound, enabled: true },
   {
-    label: "GitHub Portfolio",
+    label: "GitHub",
     to: "/admin/github",
     icon: Github,
     enabled: true,
   },
-  { label: "Tasks", icon: CheckSquare, enabled: false },
+  { label: "Projects", icon: PanelsTopLeft, to: "/admin/projects", enabled: true },
   { label: "AI Insights", icon: Bot, enabled: false },
   {
     label: "Settings",

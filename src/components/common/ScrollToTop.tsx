@@ -21,7 +21,9 @@ const ScrollToTop = () => {
       "key" in previousState.backgroundLocation &&
       previousState.backgroundLocation.key === location.key;
 
-    if (!backgroundLocation?.backgroundLocation && !returnedToBackground) {
+    if (location.hash === "#selected-work" && location.pathname === "/") {
+      document.getElementById("selected-work")?.scrollIntoView();
+    } else if (!backgroundLocation?.backgroundLocation && !returnedToBackground) {
       window.scrollTo({
         top: 0,
         left: 0,

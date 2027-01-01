@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import {
   Bot,
-  CheckSquare,
+  PanelsTopLeft,
   Command,
   Github,
   LayoutGrid,
@@ -16,8 +16,8 @@ import AdminLauncher from "./AdminLauncher";
 const navigationItems = [
   { label: "Overview", icon: LayoutDashboard, to: "/admin" },
   { label: "Leads", icon: UsersRound, to: "/admin/leads" },
-  { label: "GitHub Portfolio", icon: Github, to: "/admin/github" },
-  { label: "Tasks", icon: CheckSquare },
+  { label: "GitHub", icon: Github, to: "/admin/github" },
+  { label: "Projects", icon: PanelsTopLeft, to: "/admin/projects" },
   { label: "AI Insights", icon: Bot },
   { label: "Settings", icon: Settings2, to: "/admin/settings" },
 ] as const;
