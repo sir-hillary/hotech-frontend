@@ -9,6 +9,7 @@ import {
 } from "lucide-react";
 import { projects } from "../../data/projects";
 import "./cover.css";
+import { apiClient } from "../../api/client";
 
 const marks: Record<string, typeof Layers> = {
   greencart: ShoppingBag,
@@ -24,13 +25,22 @@ export default function ProjectCover({
   project: {
     id: string;
     title: string;
+    coverId?: string | null;
     imageUrl: string | null;
     repositoryUrl: string | null;
   };
 }) {
   const [failed, setFailed] = useState("");
+  const apiOrigin = apiClient.defaults.baseURL?.replace(/\/$/, "") ?? "";
+  const image = project.coverId
+    ? (import.meta.env.PROD ? "" : apiOrigin) +
+      "/api/admin/projects/covers/" +
+      project.coverId
+    : project.imageUrl?.startsWith("/api/portfolio/covers/")
+      ? apiOrigin + project.imageUrl
+      : project.imageUrl;
   const source =
-    project.imageUrl ||
+    image ||
     projects.find(
       (p) =>
         p.id === project.id ||
