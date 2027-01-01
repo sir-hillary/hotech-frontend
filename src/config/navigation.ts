@@ -21,13 +21,13 @@ export const navItems: NavItem[] = [
   },
   {
     id: "services",
-    label: "Solutions",
+    label: "Services",
     path: "/services",
     type: "route",
   },
   {
     id: "software",
-    label: "Software Solutions",
+    label: "Products",
     type: "dropdown",
     children: [
       {

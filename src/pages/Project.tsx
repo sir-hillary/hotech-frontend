@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import {
+  Search,
   ArrowUpRight,
   Github,
   ExternalLink,
@@ -25,12 +26,17 @@ const Projects = () => {
   const [portfolioError, setPortfolioError] = useState<string | null>(null);
   const [retryVersion, setRetryVersion] = useState(0);
   const usingStaticFallback = portfolio === null;
-  const featuredProjects = usingStaticFallback
-    ? projects.filter((project) => project.featured)
-    : portfolio.filter((project) => project.featured);
-  const otherProjects = usingStaticFallback
-    ? projects.filter((project) => !project.featured)
-    : portfolio.filter((project) => !project.featured);
+  const [query, setQuery] = useState("");
+  const words = query.trim().toLowerCase().split(/\s+/);
+  const matches = (project: Pick<PublicPortfolioProject, "title" | "description" | "category" | "techStack">) => {
+    const text = [project.title, project.description, project.category, ...project.techStack].join(" ").toLowerCase();
+    return words.every(word => text.includes(word));
+  };
+  const staticProjects = projects.filter(matches);
+  const liveProjects = portfolio?.filter(matches) ?? null;
+  const selected = liveProjects ?? staticProjects;
+  const featuredProjects = selected.filter(project => project.featured);
+  const otherProjects = selected.filter(project => !project.featured);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -139,6 +145,14 @@ const Projects = () => {
             designed to simplify workflows, organize information, and create
             better digital experiences.
           </motion.p>
+          <div className="project-search" role="search">
+            <Search size={19} aria-hidden="true" />
+            <input type="search" aria-label="Search projects" placeholder="Search projects or technologies" value={query} onChange={event => setQuery(event.target.value)} />
+            {query && <button type="button" onClick={() => setQuery("")}>Clear</button>}
+          </div>
+          <p role="status" className="mt-4 text-sm text-hotech-text-muted">
+            {query.trim() && (selected.length ? selected.length + (selected.length === 1 ? " project" : " projects") : "No matching projects. Try another name or technology.")}
+          </p>
         </div>
       </section>
 
@@ -153,17 +167,7 @@ const Projects = () => {
                 role={portfolioError ? "alert" : "status"}
                 className="text-sm font-semibold text-hotech-text"
               >
-                {portfolioError
-                  ? "Live portfolio unavailable"
-                  : loadingPortfolio
-                    ? "Loading the curated portfolio"
-                    : "Showing the existing portfolio"}
-              </p>
-              <p className="mt-1 text-sm leading-relaxed text-hotech-text-muted">
-                {portfolioError
-                  ? `${portfolioError} The existing projects are shown as a temporary fallback.`
-                  : "The existing projects remain visible while the curated portfolio is loading."}
-              </p>
+                {loadingPortfolio ? "Checking for new work…" : "Showing saved projects"}</p>
             </div>
             {portfolioError && (
               <button
@@ -211,8 +215,8 @@ const Projects = () => {
             </div>
 
             <div className="grid lg:grid-cols-2 gap-6">
-              {portfolio === null
-                ? projects
+              {liveProjects === null
+                ? staticProjects
                     .filter((project) => project.featured)
                     .map((project, index) => (
                   <FeaturedProjectCard
@@ -221,7 +225,7 @@ const Projects = () => {
                     index={index}
                   />
                     ))
-                : portfolio
+                : liveProjects
                     .filter((project) => project.featured)
                     .map((project, index) => (
                       <CuratedProjectCard
@@ -265,8 +269,8 @@ const Projects = () => {
             </div>
 
             <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-6">
-              {portfolio === null
-                ? projects
+              {liveProjects === null
+                ? staticProjects
                     .filter((project) => !project.featured)
                     .map((project, index) => (
                       <ProjectCard
@@ -275,7 +279,7 @@ const Projects = () => {
                         index={index}
                       />
                     ))
-                : portfolio
+                : liveProjects
                     .filter((project) => !project.featured)
                     .map((project, index) => (
                       <CuratedProjectCard

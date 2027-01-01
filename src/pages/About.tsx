@@ -14,7 +14,7 @@ import { brand } from "../data/brand";
 
 const About = () => {
   return (
-    <div className="min-h-screen bg-[var(--hotech-bg)] text-[var(--hotech-text)]">
+    <div className="min-h-screen overflow-x-clip bg-[var(--hotech-bg)] text-[var(--hotech-text)]">
       {/* =========================================================
           HERO
       ========================================================= */}
