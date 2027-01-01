@@ -44,7 +44,6 @@ export const projects: Project[] = [
     completed: true,
     featured: true,
     demoUrl: "https://smartblog-inky.vercel.app",
-    repositoryUrl: "https://github.com/sir-hillary/SMARTBLOG.git",
   },
 
   {
@@ -84,8 +83,6 @@ export const projects: Project[] = [
     completed: true,
     featured: true,
     demoUrl: "https://jackypharmaceuticals.vercel.app",
-    repositoryUrl:
-      "https://github.com/sir-hillary/meditrack",
   },
 
   {

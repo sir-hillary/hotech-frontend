@@ -468,8 +468,9 @@ const getExistingPortfolioImage = (
   const normalizedUrl = normalizeRepositoryUrl(project.repositoryUrl);
   return projects.find(
     (existing) =>
-      existing.repositoryUrl &&
-      normalizeRepositoryUrl(existing.repositoryUrl) === normalizedUrl,
+      existing.id === project.id ||
+      (existing.repositoryUrl &&
+        normalizeRepositoryUrl(existing.repositoryUrl) === normalizedUrl),
   )?.image;
 };
 
