@@ -7,79 +7,40 @@ import {
   Layers3,
   Sparkles,
   CheckCircle2,
-  Clock3,
   Code2,
 } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Link } from "react-router-dom";
 
-import { projects } from "../data/projects";
+import ProjectCover from "../components/portfolio/ProjectCover";
 import WhatsAppCTA from "../components/common/whatsappCTA";
-import { getPublicPortfolioProjects } from "../features/githubPortfolio/services/githubPortfolioApi";
+import { usePortfolio } from "../features/githubPortfolio/usePortfolio";
 import type { PublicPortfolioProject } from "../features/githubPortfolio/types";
 
 const Projects = () => {
-  const [portfolio, setPortfolio] = useState<PublicPortfolioProject[] | null>(
-    null,
-  );
-  const [loadingPortfolio, setLoadingPortfolio] = useState(true);
-  const [portfolioError, setPortfolioError] = useState<string | null>(null);
-  const [retryVersion, setRetryVersion] = useState(0);
-  const showPortfolioStatus = loadingPortfolio || portfolioError !== null;
+  const { portfolio, loadingPortfolio, portfolioError, retry } = usePortfolio();
+  const showPortfolioStatus = loadingPortfolio || portfolioError;
   const [query, setQuery] = useState("");
   const words = query.trim().toLowerCase().split(/\s+/);
-  const matches = (project: Pick<PublicPortfolioProject, "title" | "description" | "category" | "techStack">) => {
-    const text = [project.title, project.description, project.category, ...project.techStack].join(" ").toLowerCase();
-    return words.every(word => text.includes(word));
+  const matches = (
+    project: Pick<
+      PublicPortfolioProject,
+      "title" | "description" | "category" | "techStack"
+    >,
+  ) => {
+    const text = [
+      project.title,
+      project.description,
+      project.category,
+      ...project.techStack,
+    ]
+      .join(" ")
+      .toLowerCase();
+    return words.every((word) => text.includes(word));
   };
-  const staticProjects = projects.filter(matches);
-  // Choose the source before filtering so a search with no matches stays empty.
-  const liveProjects = portfolio?.length ? portfolio.filter(matches) : null;
-  const selected = liveProjects ?? staticProjects;
-  const featuredProjects = selected.filter(project => project.featured);
-  const otherProjects = selected.filter(project => !project.featured);
-
-  useEffect(() => {
-    const controller = new AbortController();
-    setLoadingPortfolio(true);
-    setPortfolioError(null);
-
-    const loadPortfolio = async () => {
-      const firstPage = await getPublicPortfolioProjects(
-        1,
-        100,
-        controller.signal,
-      );
-      const liveProjects = [...firstPage.projects];
-      for (let page = 2; page <= firstPage.pagination.totalPages; page += 1) {
-        const nextPage = await getPublicPortfolioProjects(
-          page,
-          100,
-          controller.signal,
-        );
-        liveProjects.push(...nextPage.projects);
-      }
-      return liveProjects;
-    };
-
-    void loadPortfolio()
-      .then((liveProjects) => setPortfolio(liveProjects))
-      .catch((error: unknown) => {
-        if (!controller.signal.aborted) {
-          setPortfolio(null);
-          setPortfolioError(
-            error instanceof Error
-              ? error.message
-              : "The live portfolio could not be loaded.",
-          );
-        }
-      })
-      .finally(() => {
-        if (!controller.signal.aborted) setLoadingPortfolio(false);
-      });
-
-    return () => controller.abort();
-  }, [retryVersion]);
+  const selected = portfolio.filter(matches);
+  const featuredProjects = selected.filter((project) => project.featured);
+  const otherProjects = selected.filter((project) => !project.featured);
 
   return (
     <div className="min-h-screen bg-hotech-bg text-hotech-text overflow-hidden">
@@ -148,11 +109,25 @@ const Projects = () => {
           </motion.p>
           <div className="project-search" role="search">
             <Search size={19} aria-hidden="true" />
-            <input type="search" aria-label="Search projects" placeholder="Search projects or technologies" value={query} onChange={event => setQuery(event.target.value)} />
-            {query && <button type="button" onClick={() => setQuery("")}>Clear</button>}
+            <input
+              type="search"
+              aria-label="Search projects"
+              placeholder="Search projects or technologies"
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+            />
+            {query && (
+              <button type="button" onClick={() => setQuery("")}>
+                Clear
+              </button>
+            )}
           </div>
           <p role="status" className="mt-4 text-sm text-hotech-text-muted">
-            {query.trim() && (selected.length ? selected.length + (selected.length === 1 ? " project" : " projects") : "No matching projects. Try another name or technology.")}
+            {query.trim() &&
+              (selected.length
+                ? selected.length +
+                  (selected.length === 1 ? " project" : " projects")
+                : "No matching projects. Try another name or technology.")}
           </p>
         </div>
       </section>
@@ -168,12 +143,15 @@ const Projects = () => {
                 role={portfolioError ? "alert" : "status"}
                 className="text-sm font-semibold text-hotech-text"
               >
-                {loadingPortfolio ? "Checking for new work…" : "Showing saved projects"}</p>
+                {loadingPortfolio
+                  ? "Checking for new work…"
+                  : "Could not load projects."}
+              </p>
             </div>
             {portfolioError && (
               <button
                 type="button"
-                onClick={() => setRetryVersion((version) => version + 1)}
+                onClick={retry}
                 className="shrink-0 rounded-lg border border-hotech-border px-4 py-2 text-sm font-medium text-hotech-text transition hover:border-hotech-accent/40 hover:text-hotech-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-hotech-accent"
               >
                 Retry
@@ -186,6 +164,9 @@ const Projects = () => {
       {/* =========================================================
           FEATURED PROJECTS
       ========================================================= */}
+      {!showPortfolioStatus && !portfolio.length && (
+        <p className="text-center py-12">No projects published yet.</p>
+      )}
       {featuredProjects.length > 0 && (
         <section className="px-4 sm:px-6 lg:px-8 pb-20 lg:pb-28">
           <div className="max-w-7xl mx-auto">
@@ -207,26 +188,14 @@ const Projects = () => {
             </div>
 
             <div className="grid lg:grid-cols-2 gap-6">
-              {liveProjects === null
-                ? staticProjects
-                    .filter((project) => project.featured)
-                    .map((project, index) => (
-                  <FeaturedProjectCard
-                    key={project.id}
-                    project={project}
-                    index={index}
-                  />
-                    ))
-                : liveProjects
-                    .filter((project) => project.featured)
-                    .map((project, index) => (
-                      <CuratedProjectCard
-                        key={project.id}
-                        project={project}
-                        index={index}
-                        featured
-                      />
-                    ))}
+              {featuredProjects.map((project, index) => (
+                <CuratedProjectCard
+                  key={project.id}
+                  project={project}
+                  index={index}
+                  featured
+                />
+              ))}
             </div>
           </div>
         </section>
@@ -261,25 +230,13 @@ const Projects = () => {
             </div>
 
             <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-6">
-              {liveProjects === null
-                ? staticProjects
-                    .filter((project) => !project.featured)
-                    .map((project, index) => (
-                      <ProjectCard
-                        key={project.id}
-                        project={project}
-                        index={index}
-                      />
-                    ))
-                : liveProjects
-                    .filter((project) => !project.featured)
-                    .map((project, index) => (
-                      <CuratedProjectCard
-                        key={project.id}
-                        project={project}
-                        index={index}
-                      />
-                    ))}
+              {otherProjects.map((project, index) => (
+                <CuratedProjectCard
+                  key={project.id}
+                  project={project}
+                  index={index}
+                />
+              ))}
             </div>
           </div>
         </section>
@@ -408,10 +365,10 @@ const Projects = () => {
                 a completely different problem to solve, let's talk about it.
               </p>
 
-             <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mt-8">
-  <Link
-    to="/contact"
-    className="
+              <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mt-8">
+                <Link
+                  to="/contact"
+                  className="
       inline-flex items-center gap-2
       px-6 py-3
       rounded-xl
@@ -423,18 +380,16 @@ const Projects = () => {
       hover:shadow-hotech-accent/20
       transition-all
     "
-  >
-    Start a Conversation
-    <ArrowUpRight className="w-4 h-4" />
-  </Link>
+                >
+                  Start a Conversation
+                  <ArrowUpRight className="w-4 h-4" />
+                </Link>
 
-  <WhatsAppCTA>
-    Chat on WhatsApp
-  </WhatsAppCTA>
+                <WhatsAppCTA>Chat on WhatsApp</WhatsAppCTA>
 
-  <Link
-    to="/services"
-    className="
+                <Link
+                  to="/services"
+                  className="
       inline-flex items-center gap-2
       px-6 py-3
       rounded-xl
@@ -446,32 +401,17 @@ const Projects = () => {
       hover:text-hotech-accent
       transition-all
     "
-  >
-    Explore Services
-    <ArrowUpRight className="w-4 h-4" />
-  </Link>
-</div>
+                >
+                  Explore Services
+                  <ArrowUpRight className="w-4 h-4" />
+                </Link>
+              </div>
             </div>
           </div>
         </div>
       </section>
     </div>
   );
-};
-
-const normalizeRepositoryUrl = (value: string): string =>
-  value.trim().replace(/\.git$/i, "").replace(/\/+$/, "").toLowerCase();
-
-const getExistingPortfolioImage = (
-  project: PublicPortfolioProject,
-): string | undefined => {
-  const normalizedUrl = normalizeRepositoryUrl(project.repositoryUrl);
-  return projects.find(
-    (existing) =>
-      existing.id === project.id ||
-      (existing.repositoryUrl &&
-        normalizeRepositoryUrl(existing.repositoryUrl) === normalizedUrl),
-  )?.image;
 };
 
 const CuratedProjectCard = ({
@@ -483,7 +423,6 @@ const CuratedProjectCard = ({
   index: number;
   featured?: boolean;
 }) => {
-  const image = project.imageUrl || getExistingPortfolioImage(project);
   const technologies = [...new Set([...project.techStack, ...project.topics])];
 
   return (
@@ -491,34 +430,26 @@ const CuratedProjectCard = ({
       initial={{ opacity: 0, y: featured ? 25 : 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
-      transition={{ duration: 0.55, delay: index * 0.06 }}
-      className={`group overflow-hidden rounded-2xl border border-hotech-border bg-hotech-surface transition-all duration-300 hover:border-hotech-accent/40 ${
+      transition={{ duration: 0.55, delay: (index % 3) * 0.06 }}
+      className={`group [overflow-wrap:anywhere] overflow-hidden rounded-2xl border border-hotech-border bg-hotech-surface transition-all duration-300 hover:border-hotech-accent/40 ${
         featured ? "lg:rounded-3xl" : ""
       }`}
     >
-      {image ? (
-        <div className="relative aspect-[16/9] overflow-hidden bg-hotech-surface-elevated">
-          <img
-            src={image}
-            alt=""
-            aria-hidden="true"
-            loading="lazy"
-            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-          />
-          {project.category && (
-            <span className="absolute left-4 top-4 rounded-full border border-white/10 bg-black/60 px-3 py-1.5 text-xs font-medium text-white backdrop-blur-md">
-              {project.category}
-            </span>
-          )}
-        </div>
-      ) : (
-        <div className="flex aspect-[16/9] items-center justify-center bg-gradient-to-br from-hotech-accent/10 via-hotech-surface to-hotech-surface-elevated">
-          <Layers3 aria-hidden="true" className="h-10 w-10 text-hotech-accent/60" />
-        </div>
-      )}
+      <ProjectCover project={project} />
       <div className={featured ? "p-6 lg:p-7" : "p-5"}>
+        {project.category && (
+          <p className="mb-2 text-xs font-semibold uppercase tracking-widest text-[var(--link)]">
+            {project.category}
+          </p>
+        )}
         <div className="flex flex-wrap items-start justify-between gap-3">
-          <h3 className={featured ? "text-xl font-bold lg:text-2xl" : "text-lg font-semibold"}>
+          <h3
+            className={
+              featured
+                ? "text-xl font-bold lg:text-2xl"
+                : "text-lg font-semibold"
+            }
+          >
             {project.title}
           </h3>
           {project.featured && (
@@ -551,7 +482,7 @@ const CuratedProjectCard = ({
                 href={project.demoUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-10 items-center gap-2 rounded-xl bg-hotech-accent px-4 py-2.5 text-sm font-semibold text-white transition hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-hotech-accent"
+                className="inline-flex min-h-10 items-center gap-2 rounded-xl bg-[var(--link)] px-4 py-2.5 text-sm font-semibold text-[var(--button-ink)] transition hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-hotech-accent"
               >
                 <ExternalLink aria-hidden="true" className="h-4 w-4" />
                 Live Demo
@@ -578,313 +509,5 @@ const CuratedProjectCard = ({
 /* =============================================================
    FEATURED PROJECT CARD
 ============================================================= */
-
-const FeaturedProjectCard = ({
-  project,
-  index,
-}: {
-  project: (typeof projects)[number];
-  index: number;
-}) => {
-  return (
-    <motion.article
-      initial={{ opacity: 0, y: 25 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{
-        duration: 0.6,
-        delay: index * 0.08,
-      }}
-      className="
-        group
-        overflow-hidden
-        rounded-3xl
-        border border-hotech-border
-        bg-hotech-surface
-        hover:border-hotech-accent/40
-        transition-all duration-500
-      "
-    >
-      {/* Image */}
-      <div className="relative aspect-[16/9] overflow-hidden bg-hotech-surface-elevated">
-        <img
-          src={project.image}
-          alt={project.title}
-          className="
-            w-full h-full object-cover
-            transition-transform duration-700
-            group-hover:scale-105
-          "
-        />
-
-        <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-70" />
-
-        <div className="absolute top-4 left-4">
-          <span
-            className="
-              inline-flex items-center
-              px-3 py-1.5
-              rounded-full
-              bg-black/60
-              backdrop-blur-md
-              border border-white/10
-              text-xs font-medium text-white
-            "
-          >
-            {project.category}
-          </span>
-        </div>
-
-        <div className="absolute bottom-4 right-4">
-          <ProjectStatus completed={project.completed} />
-        </div>
-      </div>
-
-      {/* Content */}
-      <div className="p-6 lg:p-7">
-        <div className="flex items-start justify-between gap-4">
-          <div>
-            <h3 className="text-xl lg:text-2xl font-bold">{project.title}</h3>
-
-            <p className="mt-3 text-sm text-hotech-text-muted leading-relaxed">
-              {project.description}
-            </p>
-          </div>
-        </div>
-
-        <TechStack technologies={project.techStack} />
-
-        <ProjectActions
-          project={project}
-          {...(project.demoUrl && { demoUrl: project.demoUrl })}
-          {...(project.repositoryUrl && {
-            repositoryUrl: project.repositoryUrl,
-          })}
-        />
-      </div>
-    </motion.article>
-  );
-};
-
-/* =============================================================
-   STANDARD PROJECT CARD
-============================================================= */
-
-const ProjectCard = ({
-  project,
-  index,
-}: {
-  project: (typeof projects)[number];
-  index: number;
-}) => {
-  return (
-    <motion.article
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{
-        duration: 0.5,
-        delay: index * 0.06,
-      }}
-      className="
-        group overflow-hidden
-        rounded-2xl
-        border border-hotech-border
-        bg-hotech-surface
-        hover:border-hotech-accent/40
-        transition-all duration-300
-      "
-    >
-      <div className="relative aspect-[16/10] overflow-hidden bg-hotech-surface-elevated">
-        <img
-          src={project.image}
-          alt={project.title}
-          className="
-            w-full h-full object-cover
-            transition-transform duration-500
-            group-hover:scale-105
-          "
-        />
-
-        <div className="absolute inset-0 bg-black/10 group-hover:bg-transparent transition-all" />
-
-        <div className="absolute top-3 left-3">
-          <span
-            className="
-              px-3 py-1.5
-              rounded-full
-              bg-black/60
-              backdrop-blur-md
-              border border-white/10
-              text-xs text-white
-            "
-          >
-            {project.category}
-          </span>
-        </div>
-      </div>
-
-      <div className="p-5">
-        <div className="flex items-center justify-between gap-3">
-          <h3 className="text-lg font-semibold">{project.title}</h3>
-
-          <ProjectStatus completed={project.completed} />
-        </div>
-
-        <p className="mt-3 text-sm text-hotech-text-muted leading-relaxed">
-          {project.description}
-        </p>
-
-        <TechStack technologies={project.techStack} />
-
-        <ProjectActions
-          project={project}
-          {...(project.demoUrl && { demoUrl: project.demoUrl })}
-          {...(project.repositoryUrl && {
-            repositoryUrl: project.repositoryUrl,
-          })}
-        />
-      </div>
-    </motion.article>
-  );
-};
-
-/* =============================================================
-   STATUS
-============================================================= */
-
-const ProjectStatus = ({ completed }: { completed: boolean }) => {
-  return completed ? (
-    <span
-      className="
-        inline-flex items-center gap-1.5
-        px-2.5 py-1
-        rounded-full
-        bg-emerald-500/10
-        border border-emerald-500/20
-        text-xs font-medium
-        text-emerald-500
-        backdrop-blur-md
-      "
-    >
-      <CheckCircle2 className="w-3.5 h-3.5" />
-      Live
-    </span>
-  ) : (
-    <span
-      className="
-        inline-flex items-center gap-1.5
-        px-2.5 py-1
-        rounded-full
-        bg-amber-500/10
-        border border-amber-500/20
-        text-xs font-medium
-        text-amber-500
-        backdrop-blur-md
-      "
-    >
-      <Clock3 className="w-3.5 h-3.5" />
-      In Progress
-    </span>
-  );
-};
-
-/* =============================================================
-   TECH STACK
-============================================================= */
-
-const TechStack = ({ technologies }: { technologies: string[] }) => {
-  return (
-    <div className="flex flex-wrap gap-2 mt-5">
-      {technologies.map((technology) => (
-        <span
-          key={technology}
-          className="
-            px-2.5 py-1
-            rounded-lg
-            border border-hotech-border
-            bg-hotech-bg
-            text-xs
-            text-hotech-text-muted
-          "
-        >
-          {technology}
-        </span>
-      ))}
-    </div>
-  );
-};
-
-/* =============================================================
-   PROJECT ACTIONS
-============================================================= */
-
-const ProjectActions = ({
-  project,
-  demoUrl,
-  repositoryUrl,
-}: {
-  project: (typeof projects)[number];
-  demoUrl?: string;
-  repositoryUrl?: string;
-}) => {
-  return (
-    <div className="mt-6 pt-5 border-t border-hotech-border">
-      <div className="flex flex-wrap items-center gap-3">
-        {demoUrl && (
-          <a
-            href={demoUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="
-              inline-flex items-center gap-2
-              px-4 py-2.5
-              rounded-xl
-              bg-hotech-accent
-              text-white
-              text-sm font-semibold
-              hover:opacity-90
-              hover:shadow-lg
-              hover:shadow-hotech-accent/20
-              transition-all
-            "
-          >
-            <ExternalLink className="w-4 h-4" />
-            Live Demo
-          </a>
-        )}
-
-        {repositoryUrl && (
-          <a
-            href={repositoryUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="
-              inline-flex items-center gap-2
-              px-4 py-2.5
-              rounded-xl
-              border border-hotech-border
-              bg-hotech-surface
-              text-hotech-text
-              text-sm font-medium
-              hover:border-hotech-accent/40
-              hover:text-hotech-accent
-              transition-all
-            "
-          >
-            <Github className="w-4 h-4" />
-            Source
-          </a>
-        )}
-
-        <WhatsAppCTA
-          message={`Hi Hotech, I saw your ${project.title} project and I'd like to discuss a similar system for my business.`}
-        >
-          Discuss a Similar Project
-        </WhatsAppCTA>
-      </div>
-    </div>
-  );
-};
 
 export default Projects;

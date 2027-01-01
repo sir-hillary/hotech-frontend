@@ -20,6 +20,7 @@ const AdminLayout = ({ children }: { children: ReactNode }) => {
           ? "Lead details"
           : location.pathname === "/admin/settings"
             ? "Settings"
+            : location.pathname === "/admin/projects" ? "Projects"
             : location.pathname.startsWith("/admin/github")
               ? "GitHub Portfolio"
             : "Admin workspace";

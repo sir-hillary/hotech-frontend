@@ -10,11 +10,11 @@ import {
 import { Link } from "react-router-dom";
 import Hero from "../components/Hero/Hero";
 import BackToTop from "../components/common/BackToTop";
-import { projects } from "../data/projects";
+import { usePortfolio } from "../features/githubPortfolio/usePortfolio";
+import ProjectCover from "../components/portfolio/ProjectCover";
 import { services } from "../data/services";
 import { createWhatsAppLink } from "../utils/whatsapp";
 
-const work = projects.filter((project) => project.featured);
 const steps = [
   [
     "Discovery",
@@ -36,8 +36,25 @@ const steps = [
 
 function Showcase() {
   const [index, setIndex] = useState(0);
+  const { portfolio, loadingPortfolio, portfolioError, retry } = usePortfolio();
+  const work = portfolio.filter((p) => p.featured);
   const project = work[index];
-  if (!project) return null;
+  if (!project)
+    return (
+      <section id="selected-work" className="studio-wrap py-14" role="status">
+        {loadingPortfolio ? (
+          "Loading work…"
+        ) : portfolioError ? (
+          <button className="plain-link" onClick={retry}>
+            Retry loading work
+          </button>
+        ) : (
+          <Link className="plain-link" to="/portfolio">
+            Browse portfolio <ArrowUpRight size={18} />
+          </Link>
+        )}
+      </section>
+    );
   const change = (delta: number) =>
     setIndex((i) => (i + delta + work.length) % work.length);
   return (
@@ -63,20 +80,7 @@ function Showcase() {
         role="group"
         aria-label="Featured projects"
       >
-        <div className="work-media" data-project={project.id}>
-          <div className="browser-frame" key={project.id}>
-            <div aria-hidden="true">
-              <b />
-              <b />
-              <b />
-            </div>
-            <img
-              src={project.image}
-              alt={project.title + " interface"}
-              loading="lazy"
-            />
-          </div>
-        </div>
+        <ProjectCover key={project.id} project={project} />
         <div className="work-panel">
           <div aria-live="polite" aria-atomic="true">
             <small>{project.category}</small>
@@ -104,18 +108,20 @@ function Showcase() {
               )}
             </div>
           </div>
-          <div className="work-controls">
-            <span>
-              {String(index + 1).padStart(2, "0")} /{" "}
-              {String(work.length).padStart(2, "0")}
-            </span>
-            <button aria-label="Previous project" onClick={() => change(-1)}>
-              <ArrowLeft />
-            </button>
-            <button aria-label="Next project" onClick={() => change(1)}>
-              <ArrowRight />
-            </button>
-          </div>
+          {work.length > 1 && (
+            <div className="work-controls">
+              <span>
+                {String(index + 1).padStart(2, "0")} /{" "}
+                {String(work.length).padStart(2, "0")}
+              </span>
+              <button aria-label="Previous project" onClick={() => change(-1)}>
+                <ArrowLeft />
+              </button>
+              <button aria-label="Next project" onClick={() => change(1)}>
+                <ArrowRight />
+              </button>
+            </div>
+          )}
         </div>
       </div>
     </section>

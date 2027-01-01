@@ -1,0 +1,169 @@
+.studio-admin {
+  color: #eaf0fa;
+  font:
+    14px/1.6 "Inter Variable",
+    sans-serif;
+  overflow-wrap: anywhere;
+}
+.studio-admin :is(header, .lineup, .tools, .actions) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+.studio-admin h2,
+.studio-admin h3 {
+  font: 600 clamp(28px, 4vw, 44px)/1.2 var(--display);
+  letter-spacing: -0.05em;
+}
+.studio-admin h3 {
+  font-size: 22px;
+  margin: 6px 0;
+}
+.studio-admin small {
+  font: 600 11px monospace;
+  letter-spacing: 0.12em;
+  color: #75e9fa;
+  text-transform: uppercase;
+}
+.studio-admin :is(button, a) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.studio-admin button {
+  background: #ffffff08;
+  border: 1px solid #ffffff19;
+  padding: 10px 14px;
+  border-radius: 11px;
+}
+.studio-admin button:hover,
+.studio-admin button[aria-pressed="true"] {
+  background: #22d3ee20;
+  color: #67e8f9;
+  border-color: #22d3ee55;
+}
+.studio-admin button.primary {
+  background: #55e6f6;
+  color: #04101e;
+  padding: 13px 21px;
+}
+.studio-admin button.primary:hover {
+  background: #aff8ff;
+}
+.studio-admin button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+.studio-admin :is(button, a) svg {
+  width: 16px;
+  height: 16px;
+}
+.studio-admin :is(article, .lineup, fieldset, aside) {
+  min-width: 0;
+  background: #101e31;
+  border: 1px solid #ffffff16;
+  border-radius: 20px;
+  overflow: hidden;
+}
+.studio-admin .lineup {
+  padding: 20px 24px;
+  background: linear-gradient(120deg, #10364b, #111e33);
+}
+.studio-admin .lineup p {
+  margin-top: 6px;
+  font-weight: 550;
+}
+.studio-admin .tools > div {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.studio-admin :is(input:not([type="checkbox"]), textarea) {
+  display: block;
+  background: #081422;
+  color: white;
+  border: 1px solid #ffffff29;
+  border-radius: 10px;
+  padding: 11px;
+  width: 100%;
+  min-width: 0;
+}
+.studio-admin .tools input[type="search"] {
+  max-width: 275px;
+}
+.studio-admin :focus-visible {
+  outline: 2px solid cyan;
+  outline-offset: 1px;
+}
+.studio-admin .library,
+.studio-admin form {
+  display: grid;
+  gap: 22px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr));
+}
+.studio-admin article {
+  max-width: 520px;
+}
+.studio-admin :is(.entry-body, fieldset, aside) {
+  padding: clamp(15px, 2vw, 26px);
+}
+.studio-admin .actions {
+  margin: 22px 0 0;
+  gap: 6px;
+}
+.studio-admin :is(.foot, .entry-body p, .preview p) {
+  color: #9caec7;
+}
+.studio-admin .foot {
+  margin-top: 24px;
+}
+.studio-admin .live,
+.studio-admin a,
+.studio-admin [role="status"] {
+  color: #66e5e1;
+}
+.studio-admin [role="alert"] {
+  color: #ffb887;
+}
+.studio-admin [role] {
+  margin-bottom: 12px;
+}
+.studio-admin form {
+  grid-template-columns: 1.3fr 1fr;
+  align-items: start;
+}
+.studio-admin label {
+  display: block;
+  color: #c6d3e6;
+  margin-bottom: 17px;
+}
+.studio-admin label :is(input, textarea) {
+  margin-top: 5px;
+  accent-color: cyan;
+}
+.studio-admin .preview {
+  margin: 10px 0 22px;
+}
+.studio-admin .preview .project-cover {
+  border-radius: 12px;
+  margin-bottom: 15px;
+}
+.studio-admin aside button {
+  width: 100%;
+}
+@media (max-width: 780px) {
+  .studio-admin form {
+    grid-template-columns: 1fr;
+  }
+  .studio-admin button {
+    padding: 9px;
+    font-size: 12px;
+  }
+}

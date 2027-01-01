@@ -21,6 +21,7 @@ import LeadsPage from "./features/admin/pages/LeadsPage";
 import LeadDetailsPage from "./features/admin/pages/LeadDetailsPage";
 import SocialLinksSettingsPage from "./features/admin/pages/SocialLinksSettingsPage";
 import GitHubPortfolioPage from "./features/admin/pages/GitHubPortfolioPage";
+import StudioProjects from "./features/admin/pages/StudioProjects";
 import NotFound from "./pages/NotFound";
 import { useRouteMetadata } from "./hooks/useRouteMetadata";
 
@@ -59,6 +60,7 @@ const App = () => {
             <Route path="leads" element={<LeadsPage />} />
             <Route path="leads/:leadId" element={<LeadDetailsPage />} />
             <Route path="settings" element={<SocialLinksSettingsPage />} />
+            <Route path="projects" element={<StudioProjects />} />
             <Route path="github" element={<GitHubPortfolioPage />} />
           </Route>
           <Route path="*" element={<NotFound />} />
