@@ -5,6 +5,7 @@ import { BrowserRouter } from "react-router-dom";
 import App from "./App.js";
 import { AdminAuthProvider } from "./features/admin/auth/AdminAuthContext";
 import "./index.css";
+import "./studio.css";
 
 const rootElement = document.getElementById("root");
 

@@ -190,7 +190,7 @@ const Navbar = () => {
   return (
     <header
       className={`
-        fixed inset-x-0 top-0 z-50
+        studio-header fixed inset-x-0 top-0 z-50
         transition-all duration-300
         ${
           isScrolled
